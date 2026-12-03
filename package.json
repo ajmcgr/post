@@ -9,10 +9,11 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predev": "tsx scripts/generate-scheduler-index.ts && tsx scripts/generate-sitemap.ts && tsx scripts/generate-blog-index.ts && tsx scripts/generate-llms.ts",
-    "prebuild": "tsx scripts/generate-scheduler-index.ts && tsx scripts/generate-sitemap.ts && tsx scripts/generate-blog-index.ts && tsx scripts/generate-llms.ts",
+    "predev": "tsx scripts/generate-scheduler-index.ts && tsx scripts/generate-sitemap.ts && tsx scripts/generate-blog-index.ts && node scripts/generate-blog-gradients.mjs && tsx scripts/generate-llms.ts",
+    "prebuild": "tsx scripts/generate-scheduler-index.ts && tsx scripts/generate-sitemap.ts && tsx scripts/generate-blog-index.ts && node scripts/generate-blog-gradients.mjs && tsx scripts/generate-llms.ts",
     "seo:validate": "tsx scripts/generate-scheduler-index.ts",
-    "postbuild": "node scripts/prerender-public-routes.mjs"
+    "postbuild": "node scripts/prerender-public-routes.mjs",
+    "deploy:function": "node scripts/deploy-edge-function.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

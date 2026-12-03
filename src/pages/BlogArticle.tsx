@@ -5,7 +5,8 @@ import Footer from "@/components/Footer";
 import { blogPosts, formatBlogDate, type BlogPost } from "@/data/blog";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { blogImageUrl, handleBlogImageError } from "@/lib/blogImages";
+import BlogGradient from "@/components/blog/BlogGradient";
+import { blogGradientAssetUrl } from "@/lib/blogGradients";
 
 const SITE = "https://trypost.ai";
 
@@ -48,8 +49,7 @@ const BlogArticle = () => {
       : sorted.filter((p) => p.slug !== article.slug).slice(0, 3);
 
   const url = `${SITE}/blog/${article.slug}`;
-  const heroImage = blogImageUrl(article.slug, article.publishedAt, "hero");
-  const ogImage = blogImageUrl(article.slug, article.publishedAt, "og");
+  const ogImage = blogGradientAssetUrl(article.slug, true);
   const shareText = encodeURIComponent(article.title);
 
   return (
@@ -138,12 +138,8 @@ const BlogArticle = () => {
           )}
         </p>
 
-        <img
-          src={heroImage}
-          onError={handleBlogImageError}
-          alt={article.title}
-          width={1600}
-          height={900}
+        <BlogGradient
+          slug={article.slug}
           className="w-full aspect-[16/9] object-cover rounded-3xl border-2 border-border mb-10"
         />
 
@@ -215,13 +211,8 @@ const BlogArticle = () => {
                 to={`/blog/${p.slug}`}
                 className="group bg-card border-2 border-border rounded-2xl hover:border-primary transition-colors overflow-hidden"
               >
-                <img
-                  src={blogImageUrl(p.slug, p.publishedAt, "card")}
-                  onError={handleBlogImageError}
-                  alt={p.title}
-                  loading="lazy"
-                  width={800}
-                  height={450}
+                <BlogGradient
+                  slug={p.slug}
                   className="w-full aspect-[16/9] object-cover"
                 />
                 <div className="p-5">

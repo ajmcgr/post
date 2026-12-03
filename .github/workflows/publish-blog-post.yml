@@ -30,15 +30,18 @@ jobs:
           BLOG_PUBLISHER_SECRET: ${{ secrets.BLOG_PUBLISHER_SECRET }}
         run: node scripts/generate-blog-post.mjs
 
+      - name: Generate its gradient artwork
+        run: node scripts/generate-blog-gradients.mjs
+
       - name: Commit and publish the article
         run: |
-          if git diff --quiet -- src/data/generatedBlogPosts.json; then
+          if git diff --quiet -- src/data/generatedBlogPosts.json public/blog-gradients; then
             echo "No article was generated."
             exit 0
           fi
 
           git config user.name "post-blog-bot"
           git config user.email "bot@trypost.ai"
-          git add src/data/generatedBlogPosts.json
+          git add src/data/generatedBlogPosts.json public/blog-gradients
           git commit -m "Publish weekly blog article"
           git push origin HEAD:main

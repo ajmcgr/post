@@ -4,8 +4,8 @@ import { Helmet } from "react-helmet-async";
 import { ArrowRight, CalendarDays, Clock3, Search } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import BlogGradient from "@/components/blog/BlogGradient";
 import { blogPosts, formatBlogDate, type BlogPost } from "@/data/blog";
-import { blogImageUrl, handleBlogImageError } from "@/lib/blogImages";
 
 const SITE = "https://trypost.ai";
 
@@ -20,13 +20,8 @@ const ArticleCard = ({ post, featured = false }: ArticleCardProps) => (
     className={featured ? "group grid overflow-hidden rounded-[2rem] bg-zinc-950 text-white lg:grid-cols-[1.1fr_0.9fr]" : "group block"}
   >
     <div className={featured ? "min-h-72 overflow-hidden bg-muted lg:min-h-full" : "overflow-hidden rounded-2xl bg-muted"}>
-      <img
-        src={blogImageUrl(post.slug, post.publishedAt, featured ? "hero" : "card")}
-        onError={handleBlogImageError}
-        alt={post.title}
-        loading={featured ? "eager" : "lazy"}
-        width={featured ? 1600 : 800}
-        height={featured ? 900 : 450}
+      <BlogGradient
+        slug={post.slug}
         className={`h-full w-full object-cover transition duration-500 group-hover:scale-[1.03] ${featured ? "aspect-[16/10] lg:aspect-auto" : "aspect-[16/10]"}`}
       />
     </div>
