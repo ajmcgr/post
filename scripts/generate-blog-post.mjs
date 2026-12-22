@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { hasDuplicateBlogTitle, normalizeBlogTitle } from "./blog-publisher-validation.mjs";
 
 const generatedPostsPath = resolve("src/data/generatedBlogPosts.json");
 const editorialPostsPath = resolve("src/data/blog.ts");
@@ -24,7 +25,7 @@ function parseJson(text) {
   try {
     return JSON.parse(text);
   } catch {
-    fail("Gemini returned invalid JSON");
+    fail("Blog publisher returned invalid JSON");
   }
 }
 
@@ -40,14 +41,15 @@ function extractEditorialSlugs(source) {
   return [...source.matchAll(/slug:\s*"([a-z0-9-]+)"/g)].map((match) => match[1]);
 }
 
-function validateArticle(candidate, existingSlugs) {
-  if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) fail("Gemini response must be an article object");
+function validateArticle(candidate, existingSlugs, existingNormalizedTitles) {
+  if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) fail("Blog publisher response must be an article object");
 
   const slug = string(candidate.slug, "slug", 100).toLowerCase();
   if (!/^[a-z0-9]+(?:-[a-z0-9]+){2,}$/.test(slug)) fail("Invalid slug format");
   if (existingSlugs.has(slug)) fail(`Duplicate slug: ${slug}`);
 
   const title = string(candidate.title, "title", 90);
+  if (hasDuplicateBlogTitle(title, existingNormalizedTitles)) fail(`Duplicate title: ${title}`);
   const excerpt = string(candidate.excerpt, "excerpt", 220);
   const category = string(candidate.category, "category", 40);
   const content = string(candidate.content, "content", 16_000);
@@ -123,9 +125,10 @@ const existingTitles = existingGenerated
   .map((post) => post?.title)
   .filter((title) => typeof title === "string")
   .concat([...editorialSource.matchAll(/title:\s*"([^"]+)"/g)].map((match) => match[1]));
+const existingNormalizedTitles = new Set(existingTitles.map(normalizeBlogTitle));
 
 const candidate = await generateArticle(existingTitles);
-const article = validateArticle(candidate, existingSlugs);
+const article = validateArticle(candidate, existingSlugs, existingNormalizedTitles);
 
 await writeFile(generatedPostsPath, `${JSON.stringify([article, ...existingGenerated], null, 2)}\n`);
 console.log(`Generated /blog/${article.slug}`);

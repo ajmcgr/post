@@ -287,12 +287,12 @@ const Composer = () => {
   }
 
   return (
-    <div className="container mx-auto px-6 py-8">
+    <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8">
       <h1 className="text-3xl font-bold mb-6">Create text post</h1>
 
-      <div className="flex gap-6">
-        <div className="flex-1 space-y-6">
-          <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-6 xl:flex-row">
+        <div className="min-w-0 flex-1 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <Popover open={searchOpen} onOpenChange={setSearchOpen}>
               <PopoverTrigger asChild>
                 <Button variant="ghost" className="text-muted-foreground gap-2">
@@ -306,7 +306,7 @@ const Composer = () => {
                   <ChevronDown className="w-4 h-4" />
                 </Button>
               </PopoverTrigger>
-              <PopoverContent align="start" className="w-80 space-y-4">
+              <PopoverContent align="start" className="w-[calc(100vw-2rem)] max-w-80 space-y-4">
                 <div>
                   <Label className="text-xs">Search accounts</Label>
                   <Input
@@ -365,7 +365,7 @@ const Composer = () => {
 
           {connections.length > 0 && (
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <Label className="text-sm text-muted-foreground">
                   Select accounts to post to ({selectedPlatforms.length}/{visibleConnections.length})
                 </Label>
@@ -432,7 +432,7 @@ const Composer = () => {
           </div>
 
           <div className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <Label className="text-sm text-muted-foreground">Media (images / video)</Label>
               {plan === 'free' ? (
                 <Button asChild variant="outline" size="sm">
@@ -474,7 +474,7 @@ const Composer = () => {
         </div>
 
         {/* Right Sidebar */}
-        <div className="w-80 space-y-4">
+        <div className="w-full space-y-4 xl:w-80 xl:shrink-0">
           <Card className="p-4 space-y-4">
             <div className="flex items-center justify-between">
               <Label htmlFor="schedule" className="font-medium cursor-pointer">Schedule post</Label>
@@ -500,7 +500,7 @@ const Composer = () => {
 
                 {scheduleMode === 'pick' ? (
                   <>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid gap-2 sm:grid-cols-2">
                       <div className="relative">
                         <CalIcon className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
                         <Input
@@ -520,7 +520,7 @@ const Composer = () => {
                         />
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 text-xs">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
                       <span className="text-muted-foreground">Quick set:</span>
                       {['11:00', '15:00', '19:00'].map((t) => (
                         <button

@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: publish-blog-post
@@ -15,6 +16,7 @@ concurrency:
 jobs:
   publish-blog-post:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,6 +25,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: Validate blog publisher safeguards
+        run: npm run test:blog-publisher
 
       - name: Generate one reviewed-format blog post
         env:
@@ -45,3 +50,33 @@ jobs:
           git add src/data/generatedBlogPosts.json public/blog-gradients
           git commit -m "Publish weekly blog article"
           git push origin HEAD:main
+
+      - name: Alert on publishing failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "Automated blog publishing failed";
+            const body = `The weekly blog publishing workflow failed.\n\nRun: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100,
+            });
+            const existing = issues.find((issue) => issue.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+            }

@@ -34,8 +34,14 @@ function getExistingTitles(body: unknown) {
   return titles as string[];
 }
 
+const RETRYABLE_STATUS_CODES = new Set([408, 409, 425, 429]);
+const MAX_GENERATION_ATTEMPTS = 3;
+
+const sleep = (milliseconds: number) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+
 async function generateArticle(apiKey: string, existingTitles: string[]) {
   const topic = topics[Math.floor(Date.now() / 86_400_000) % topics.length];
+  const model = Deno.env.get("BLOG_OPENAI_MODEL") || "gpt-6-luna";
   const prompt = `Create one original, genuinely useful blog article for Post (trypost.ai), a social media planning, scheduling, and publishing app for creators, founders, and small teams.
 
 Write about this topic: ${topic}
@@ -58,14 +64,8 @@ Rules:
   "faqs": [{"q":"Question?","a":"Helpful answer"},{"q":"Question?","a":"Helpful answer"},{"q":"Question?","a":"Helpful answer"}]
 }`;
 
-  const response = await fetch("https://api.openai.com/v1/responses", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: "gpt-5-mini",
+  const payload = {
+      model,
       input: prompt,
       max_output_tokens: 8192,
       text: {
@@ -107,33 +107,61 @@ Rules:
           },
         },
       },
-    }),
-  });
-
-  if (!response.ok) {
-    const details = await response.text();
-    throw new Error(`OpenAI request failed with status ${response.status}: ${details.slice(0, 500)}`);
-  }
-
-  const data = await response.json() as {
-    output?: Array<{ content?: Array<{ type?: string; text?: string }> }>;
-    output_text?: string;
   };
-  const text = typeof data.output_text === "string"
-    ? data.output_text.trim()
-    : data.output
-      ?.flatMap((item) => item.content ?? [])
-      .filter((part) => part.type === "output_text")
-      .map((part) => part.text ?? "")
-      .join("")
-      .trim();
-  if (!text) throw new Error("OpenAI returned no article content");
 
-  try {
-    return JSON.parse(text);
-  } catch {
-    throw new Error("OpenAI returned invalid JSON");
+  for (let attempt = 1; attempt <= MAX_GENERATION_ATTEMPTS; attempt += 1) {
+    let response: Response;
+    try {
+      response = await fetch("https://api.openai.com/v1/responses", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+    } catch (error) {
+      if (attempt < MAX_GENERATION_ATTEMPTS) {
+        console.warn(JSON.stringify({ event: "blog_generation_retry", model, attempt, reason: "network_error" }));
+        await sleep(500 * 2 ** (attempt - 1));
+        continue;
+      }
+      throw error;
+    }
+
+    if (!response.ok) {
+      const details = await response.text();
+      const retryable = RETRYABLE_STATUS_CODES.has(response.status) || response.status >= 500;
+      if (retryable && attempt < MAX_GENERATION_ATTEMPTS) {
+        console.warn(JSON.stringify({ event: "blog_generation_retry", model, attempt, status: response.status }));
+        await sleep(500 * 2 ** (attempt - 1));
+        continue;
+      }
+      throw new Error(`OpenAI request failed with status ${response.status}: ${details.slice(0, 500)}`);
+    }
+
+    const data = await response.json() as {
+      output?: Array<{ content?: Array<{ type?: string; text?: string }> }>;
+      output_text?: string;
+    };
+    const text = typeof data.output_text === "string"
+      ? data.output_text.trim()
+      : data.output
+        ?.flatMap((item) => item.content ?? [])
+        .filter((part) => part.type === "output_text")
+        .map((part) => part.text ?? "")
+        .join("")
+        .trim();
+    if (!text) throw new Error("OpenAI returned no article content");
+
+    try {
+      return JSON.parse(text);
+    } catch {
+      throw new Error("OpenAI returned invalid JSON");
+    }
   }
+
+  throw new Error("OpenAI generation failed after retries");
 }
 
 Deno.serve(async (req) => {
@@ -151,10 +179,16 @@ Deno.serve(async (req) => {
 
   try {
     const body = await req.json();
+    console.log(JSON.stringify({ event: "blog_generation_started", model: Deno.env.get("BLOG_OPENAI_MODEL") || "gpt-6-luna" }));
     const article = await generateArticle(apiKey, getExistingTitles(body));
+    console.log(JSON.stringify({ event: "blog_generation_succeeded", slug: article.slug }));
     return json({ article });
   } catch (error) {
-    console.error("generate-blog-article error:", error instanceof Error ? error.message : error);
+    console.error(JSON.stringify({
+      event: "blog_generation_failed",
+      model: Deno.env.get("BLOG_OPENAI_MODEL") || "gpt-6-luna",
+      error: error instanceof Error ? error.message : String(error),
+    }));
     return json({ error: error instanceof Error ? error.message : "Failed to generate article" }, 400);
   }
 });

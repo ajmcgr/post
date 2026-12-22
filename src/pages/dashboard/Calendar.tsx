@@ -87,20 +87,20 @@ const Calendar = () => {
   }
 
   return (
-    <div className="container mx-auto px-6 py-8">
-      <div className="flex items-center justify-between mb-6">
+    <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8">
+      <div className="flex items-center justify-between gap-3 mb-6">
         <div className="flex items-center gap-2">
           <h1 className="text-3xl font-bold">Calendar</h1>
           <HelpCircle className="w-5 h-5 text-muted-foreground" />
         </div>
       </div>
 
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-4">
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center justify-between gap-2 sm:justify-start sm:gap-4">
           <Button variant="ghost" size="icon" onClick={handlePrevious} className="h-8 w-8">
             <ChevronLeft className="h-4 w-4" />
           </Button>
-          <h2 className="text-lg font-semibold min-w-[220px] text-center">
+          <h2 className="text-center text-base font-semibold sm:min-w-[220px] sm:text-lg">
             {view === 'week'
               ? `${format(rangeStart, 'MMM d')} – ${format(rangeEnd, 'MMM d, yyyy')}`
               : format(currentDate, 'MMMM yyyy')}
@@ -122,7 +122,9 @@ const Calendar = () => {
         </div>
       </div>
 
-      <div className="bg-card rounded-lg border overflow-hidden">
+      <p className="mb-2 text-xs text-muted-foreground sm:hidden">Swipe horizontally to view the full calendar.</p>
+      <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0" aria-label="Calendar grid">
+      <div className="min-w-[700px] overflow-hidden rounded-lg border bg-card">
         <div className="grid grid-cols-7 border-b">
           {dayNames.map((dayName) => (
             <div key={dayName} className="p-4 text-center text-sm font-medium text-muted-foreground border-r last:border-r-0">
@@ -174,6 +176,7 @@ const Calendar = () => {
             );
           })}
         </div>
+      </div>
       </div>
     </div>
   );
