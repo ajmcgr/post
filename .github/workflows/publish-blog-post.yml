@@ -38,16 +38,19 @@ jobs:
       - name: Generate its gradient artwork
         run: node scripts/generate-blog-gradients.mjs
 
+      - name: Refresh public blog discovery files
+        run: npm run prebuild
+
       - name: Commit and publish the article
         run: |
-          if git diff --quiet -- src/data/generatedBlogPosts.json public/blog-gradients; then
+          if git diff --quiet -- src/data/generatedBlogPosts.json public/blog-gradients public/blog-index.json public/sitemap.xml public/llms.txt; then
             echo "No article was generated."
             exit 0
           fi
 
           git config user.name "post-blog-bot"
           git config user.email "bot@trypost.ai"
-          git add src/data/generatedBlogPosts.json public/blog-gradients
+          git add src/data/generatedBlogPosts.json public/blog-gradients public/blog-index.json public/sitemap.xml public/llms.txt
           git commit -m "Publish weekly blog article"
           git push origin HEAD:main
 
