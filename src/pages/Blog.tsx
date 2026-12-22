@@ -92,7 +92,7 @@ const Blog = () => {
 
       <Header showSignup />
       <main className="flex-1">
-        <section className="mx-auto max-w-6xl px-6 pb-12 pt-20 text-center md:pb-16 md:pt-28">
+        <section className="mx-auto max-w-6xl px-4 pb-12 pt-16 text-center sm:px-6 md:pb-16 md:pt-28">
           <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">The Post journal</p>
           <h1 className="mx-auto max-w-3xl font-reckless text-5xl font-medium tracking-[-0.04em] sm:text-6xl md:text-7xl">Better systems for showing up.</h1>
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -100,12 +100,12 @@ const Blog = () => {
           </p>
         </section>
 
-        <section className="mx-auto max-w-6xl px-6 pb-16 md:pb-24">
+        <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 md:pb-24">
           {isDefaultView && featured && <ArticleCard post={featured} featured />}
         </section>
 
         <section className="border-y border-border bg-muted/30">
-          <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 lg:grid-cols-[220px_1fr] lg:gap-16 lg:py-20">
+          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[220px_1fr] lg:gap-16 lg:py-20">
             <aside className="lg:sticky lg:top-8 lg:h-fit">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Browse articles</p>
               <div className="relative mt-5">
@@ -160,7 +160,7 @@ const Blog = () => {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-6 py-16 md:py-24">
+        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
           <div className="flex flex-col justify-between gap-8 rounded-[2rem] bg-primary px-8 py-10 text-primary-foreground sm:p-12 md:flex-row md:items-end">
             <div className="max-w-xl">
               <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground/70"><CalendarDays className="h-4 w-4" /> Build a calmer content week</div>

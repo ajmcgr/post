@@ -16,8 +16,8 @@ const Pricing = () => {
       <Header showSignup />
 
       {/* Pricing Hero */}
-      <section className="container mx-auto px-6 py-20 text-center">
-        <h1 className="text-5xl font-bold mb-6 tracking-tight">
+      <section className="container mx-auto px-4 py-14 text-center sm:px-6 sm:py-20">
+        <h1 className="text-4xl font-bold mb-6 tracking-tight sm:text-5xl">
           Simple, transparent pricing
         </h1>
         <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
@@ -55,7 +55,7 @@ const Pricing = () => {
                 key={plan.name}
                 className={`p-8 rounded-3xl border-2 flex flex-col ${
                   plan.highlighted
-                    ? "border-primary shadow-xl scale-105"
+                    ? "border-primary shadow-xl sm:scale-105"
                     : "border-border"
                 }`}
               >
@@ -108,7 +108,7 @@ const Pricing = () => {
       </section>
 
       {/* FAQ Section */}
-      <section className="container mx-auto px-6 py-20 bg-muted/30 rounded-3xl">
+      <section className="container mx-auto rounded-3xl bg-muted/30 px-4 py-14 sm:px-6 sm:py-20">
         <h2 className="text-3xl font-bold mb-12 text-center">
           Frequently Asked Questions
         </h2>

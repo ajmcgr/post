@@ -24,7 +24,7 @@ const BlogArticle = () => {
           <meta name="robots" content="noindex" />
         </Helmet>
         <Header showSignup />
-        <main className="max-w-3xl mx-auto px-6 py-24 w-full flex-1 text-center">
+        <main className="max-w-3xl mx-auto w-full flex-1 px-4 py-24 text-center sm:px-6">
           <h1 className="font-reckless text-4xl font-medium mb-4">Article not found</h1>
           <p className="text-muted-foreground mb-8">
             That post doesn't exist or has moved.
@@ -117,7 +117,7 @@ const BlogArticle = () => {
       </Helmet>
 
       <Header showSignup />
-      <main className="max-w-3xl mx-auto px-6 py-16 w-full flex-1">
+      <main className="max-w-3xl mx-auto w-full flex-1 px-4 py-12 sm:px-6 sm:py-16">
         <Link to="/blog" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-8">
           <ArrowLeft className="w-4 h-4" /> All posts
         </Link>
@@ -126,7 +126,7 @@ const BlogArticle = () => {
           {article.category} · {article.readTime} ·{" "}
           <time dateTime={article.publishedAt}>{formatBlogDate(article.publishedAt)}</time>
         </div>
-        <h1 className="font-reckless text-4xl md:text-5xl font-medium mb-6">{article.title}</h1>
+        <h1 className="font-reckless text-4xl font-medium mb-6 break-words md:text-5xl">{article.title}</h1>
         <p className="text-xl text-muted-foreground mb-4">{article.excerpt}</p>
         <p className="text-sm text-muted-foreground mb-10">
           By {article.author}
@@ -143,7 +143,7 @@ const BlogArticle = () => {
           className="w-full aspect-[16/9] object-cover rounded-3xl border-2 border-border mb-10"
         />
 
-        <article className="prose prose-lg max-w-none">{renderContent(article.content)}</article>
+        <article className="prose prose-lg max-w-none break-words">{renderContent(article.content)}</article>
 
         {article.faqs.length > 0 && (
           <section className="mt-14">

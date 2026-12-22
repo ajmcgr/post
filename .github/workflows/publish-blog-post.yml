@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: publish-blog-post
@@ -15,6 +16,7 @@ concurrency:
 jobs:
   publish-blog-post:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,6 +25,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: Validate blog publisher safeguards
+        run: npm run test:blog-publisher
 
       - name: Generate one reviewed-format blog post
         env:
@@ -33,15 +38,48 @@ jobs:
       - name: Generate its gradient artwork
         run: node scripts/generate-blog-gradients.mjs
 
+      - name: Refresh public blog discovery files
+        run: npm run prebuild
+
       - name: Commit and publish the article
         run: |
-          if git diff --quiet -- src/data/generatedBlogPosts.json public/blog-gradients; then
+          if git diff --quiet -- src/data/generatedBlogPosts.json public/blog-gradients public/blog-index.json public/sitemap.xml public/llms.txt; then
             echo "No article was generated."
             exit 0
           fi
 
           git config user.name "post-blog-bot"
           git config user.email "bot@trypost.ai"
-          git add src/data/generatedBlogPosts.json public/blog-gradients
+          git add src/data/generatedBlogPosts.json public/blog-gradients public/blog-index.json public/sitemap.xml public/llms.txt
           git commit -m "Publish weekly blog article"
           git push origin HEAD:main
+
+      - name: Alert on publishing failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "Automated blog publishing failed";
+            const body = `The weekly blog publishing workflow failed.\n\nRun: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100,
+            });
+            const existing = issues.find((issue) => issue.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+            }

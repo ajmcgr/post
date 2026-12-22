@@ -16,7 +16,7 @@ const Header = ({ showSignup = false }: HeaderProps) => {
         <a href="https://trypost.ai" className="flex items-center gap-2 shrink-0">
           <img src={postLogo} alt="Post" className="h-6 sm:h-8" />
         </a>
-        <nav className="hidden sm:flex flex-1 justify-center items-center gap-6 md:gap-8">
+        <nav className="hidden sm:flex flex-1 justify-center items-center gap-4 md:gap-8">
           <Link to="/pricing" className="text-xs sm:text-sm font-medium text-foreground hover:opacity-80 transition-colors">
             Pricing
           </Link>
@@ -33,12 +33,12 @@ const Header = ({ showSignup = false }: HeaderProps) => {
           </Link>
         ) : (
           showSignup && (
-            <div className="flex items-center gap-2 sm:gap-4">
+            <div className="flex items-center gap-1 sm:gap-4">
               <Link to="/login">
-                <Button variant="ghost" className="bg-transparent hover:bg-transparent text-foreground hover:text-foreground">Login</Button>
+                <Button variant="ghost" className="h-9 px-2 text-xs bg-transparent hover:bg-transparent text-foreground hover:text-foreground sm:h-10 sm:px-4 sm:text-sm">Login</Button>
               </Link>
               <Link to="/signup">
-                <Button size="lg" className="text-sm">Sign Up →</Button>
+                <Button size="lg" className="h-9 px-3 text-xs sm:h-12 sm:px-6 sm:text-sm">Sign Up →</Button>
               </Link>
             </div>
           )

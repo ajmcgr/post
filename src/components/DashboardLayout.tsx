@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate, Outlet, NavLink } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { SidebarProvider } from "@/components/ui/sidebar";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { WorkspaceSwitcher } from "@/components/WorkspaceSwitcher";
 import { NotificationsBell } from "@/components/NotificationsBell";
@@ -38,14 +38,19 @@ const DashboardLayout = () => {
   return (
     <SidebarProvider>
       <div className="min-h-screen flex flex-col w-full bg-background">
-        <header className="sticky top-0 z-50 bg-background h-14 flex items-center justify-between gap-2 px-4 shrink-0 border-b">
-          <NavLink to="/dashboard" className="flex items-center">
-            <img src={postLogo} alt="Post" className="h-7 w-auto object-contain" />
-          </NavLink>
-          <div className="flex items-center gap-2">
-            <WorkspaceSwitcher />
+        <header className="sticky top-0 z-50 h-14 shrink-0 border-b bg-background px-3 sm:px-4">
+          <div className="flex h-full min-w-0 items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-1">
+              <SidebarTrigger className="md:hidden" aria-label="Open navigation" />
+              <NavLink to="/dashboard" className="flex min-w-0 items-center">
+                <img src={postLogo} alt="Post" className="h-6 w-auto object-contain sm:h-7" />
+              </NavLink>
+            </div>
+            <div className="flex min-w-0 items-center gap-1 sm:gap-2">
+              <div className="hidden min-w-0 sm:block"><WorkspaceSwitcher /></div>
             <NotificationsBell />
             <UserMenu />
+            </div>
           </div>
         </header>
         <div className="flex flex-1 min-w-0">

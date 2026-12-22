@@ -261,12 +261,12 @@ const MediaComposer = ({ kind, title }: MediaComposerProps) => {
   }
 
   return (
-    <div className="container mx-auto px-6 py-8">
+    <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8">
       <h1 className="text-3xl font-bold mb-6">{title}</h1>
 
-      <div className="flex gap-6">
-        <div className="flex-1 space-y-6">
-          <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-6 xl:flex-row">
+        <div className="min-w-0 flex-1 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <Button variant="ghost" className="text-muted-foreground gap-2">
               <Search className="w-4 h-4" />
               Search & Filter
@@ -290,7 +290,7 @@ const MediaComposer = ({ kind, title }: MediaComposerProps) => {
 
           {connections.length > 0 && (
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <Label className="text-sm text-muted-foreground">
                   Select accounts to post to ({selectedPlatforms.length}/{connections.length})
                 </Label>
@@ -336,7 +336,7 @@ const MediaComposer = ({ kind, title }: MediaComposerProps) => {
             onPaste={handlePaste}
             onClick={() => fileInputRef.current?.click()}
           >
-            <div className="p-12 text-center space-y-4">
+              <div className="p-6 text-center space-y-4 sm:p-12">
               <div className="flex justify-center">
                 <div className="w-20 h-20 rounded-2xl bg-muted flex items-center justify-center">
                   {isVideo ? <FileVideo className="w-10 h-10 text-foreground" strokeWidth={1.5} /> : <ImageIcon className="w-10 h-10 text-foreground" strokeWidth={1.5} />}
@@ -384,7 +384,7 @@ const MediaComposer = ({ kind, title }: MediaComposerProps) => {
 
           <div className="space-y-3">
             <Label className="text-sm text-muted-foreground">Post configurations & tools</Label>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               <Button variant="outline" className="gap-2"><span className="text-muted-foreground">📱</span>Platform Captions<ChevronDown className="w-4 h-4" /></Button>
               <Button variant="outline" className="gap-2"><span className="text-muted-foreground">✏️</span>Past Captions<ChevronDown className="w-4 h-4" /></Button>
               {isVideo && <Button variant="outline" className="gap-2"><Settings className="w-4 h-4 text-muted-foreground" />Processing<ChevronDown className="w-4 h-4" /></Button>}
@@ -392,7 +392,7 @@ const MediaComposer = ({ kind, title }: MediaComposerProps) => {
           </div>
         </div>
 
-        <div className="w-80 space-y-4">
+        <div className="w-full space-y-4 xl:w-80 xl:shrink-0">
           <Card className="p-4 space-y-4">
             <div className="flex items-center justify-between">
               <Label htmlFor="schedule" className="font-medium cursor-pointer">Schedule post</Label>
@@ -406,11 +406,11 @@ const MediaComposer = ({ kind, title }: MediaComposerProps) => {
                 </div>
                 {scheduleMode === 'pick' ? (
                   <>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid gap-2 sm:grid-cols-2">
                       <div className="relative"><CalIcon className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" /><Input type="date" value={scheduleDate} onChange={(event) => setScheduleDate(event.target.value)} className="pl-8" /></div>
                       <div className="relative"><Clock className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" /><Input type="time" value={scheduleTime} onChange={(event) => setScheduleTime(event.target.value)} className="pl-8" /></div>
                     </div>
-                    <div className="flex items-center gap-2 text-xs">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
                       <span className="text-muted-foreground">Quick set:</span>
                       {['11:00', '15:00', '19:00'].map((time) => (
                         <button key={time} onClick={() => setScheduleTime(time)} className="border rounded px-2 py-1 hover:bg-muted text-foreground">

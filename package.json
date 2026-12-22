@@ -12,6 +12,7 @@
     "predev": "tsx scripts/generate-scheduler-index.ts && tsx scripts/generate-sitemap.ts && tsx scripts/generate-blog-index.ts && node scripts/generate-blog-gradients.mjs && tsx scripts/generate-llms.ts",
     "prebuild": "tsx scripts/generate-scheduler-index.ts && tsx scripts/generate-sitemap.ts && tsx scripts/generate-blog-index.ts && node scripts/generate-blog-gradients.mjs && tsx scripts/generate-llms.ts",
     "seo:validate": "tsx scripts/generate-scheduler-index.ts",
+    "test:blog-publisher": "node --test scripts/blog-publisher-validation.test.mjs",
     "postbuild": "node scripts/prerender-public-routes.mjs",
     "deploy:function": "node scripts/deploy-edge-function.mjs"
   },
