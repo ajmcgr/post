@@ -11,7 +11,6 @@ import {
   HelpCircle,
   ListOrdered,
   PanelLeft,
-  KeyRound,
   Plug,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
@@ -40,7 +39,6 @@ const mainItems = [
 ];
 
 const footerItems = [
-  { title: "MCP connections", url: "/dashboard/api-keys", icon: KeyRound },
   { title: "Settings", url: "/dashboard/account/settings", icon: Settings },
   { title: "Help", url: "mailto:alex@trypost.ai", icon: HelpCircle },
 ];
