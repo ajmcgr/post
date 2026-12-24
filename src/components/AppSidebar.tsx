@@ -12,6 +12,7 @@ import {
   ListOrdered,
   PanelLeft,
   KeyRound,
+  Plug,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
@@ -84,6 +85,14 @@ function SidebarMenuContent({ collapsed, isActive, onItemClick, toggleSidebar }:
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild className={itemClasses} onClick={onItemClick}>
+              <a href="https://trypost.ai/mcp" target="_blank" rel="noopener noreferrer" aria-label="MCP (opens in a new tab)">
+                <Plug />
+                {!collapsed && <span>MCP</span>}
+              </a>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
 
