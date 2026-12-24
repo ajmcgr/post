@@ -66,6 +66,7 @@ import BulkVideoUpload from "./pages/dashboard/BulkVideoUpload";
 import NotFound from "./pages/NotFound";
 import Reserve from "./pages/Reserve";
 import AIInfo from "./pages/AIInfo";
+import Mcp from "./pages/Mcp";
 import SchedulerDirectory from "./pages/SchedulerDirectory";
 import SchedulerLanding from "./pages/SchedulerLanding";
 
@@ -87,6 +88,7 @@ const App = () => (
       <Route path="/oauth/:platform/callback" element={<OAuthCallback />} />
       <Route path="/reserve" element={<Reserve />} />
       <Route path="/ai-info" element={<AIInfo />} />
+      <Route path="/mcp" element={<Mcp />} />
       <Route path="/schedule" element={<SchedulerDirectory />} />
       <Route path="/schedule/:platform/:format" element={<SchedulerLanding />} />
       

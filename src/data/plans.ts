@@ -28,6 +28,7 @@ export const productPlans: ProductPlan[] = [
       "Single post composer",
       "Calendar view",
       "Drafts library",
+      "Read-only MCP access",
       "1 user",
     ],
     cta: "Get Started",
@@ -48,6 +49,7 @@ export const productPlans: ProductPlan[] = [
       "Single and bulk image/video publishing",
       "Calendar, queue and posting time slots",
       "Draft, scheduled and published post views",
+      "Read-only MCP access",
       "Failure email notifications",
       "Priority support",
     ],
@@ -65,6 +67,7 @@ export const productPlans: ProductPlan[] = [
     description: "For teams and agencies managing multiple brands.",
     features: [
       "Everything in Pro",
+      "Read-only MCP access",
       "Unlimited connected social accounts",
       "Team workspaces with role-based access",
       "Unlimited team invitations",

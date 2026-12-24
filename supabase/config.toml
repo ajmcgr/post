@@ -1,5 +1,8 @@
 project_id = "qfqowhetrxritoyjzzcz"
 
+[functions.mcp]
+verify_jwt = false
+
 [functions.health-check]
 verify_jwt = false
 
