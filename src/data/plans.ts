@@ -15,13 +15,13 @@ export interface ProductPlan {
   scheduledPostLimit: number | null;
 }
 
-const proFeatures = [
+const proFeatures = (mcpAccess = "Read-only MCP access") => [
   "Connect all 7 supported platforms",
   "Unlimited scheduled posts",
   "Single and bulk image/video publishing",
   "Calendar, queue and posting time slots",
   "Draft, scheduled and published post views",
-  "Read-only MCP access",
+  mcpAccess,
   "Failure email notifications",
   "Priority support",
 ];
@@ -32,7 +32,11 @@ export const growthPlan: ProductPlan = {
   monthly: 39,
   yearly: null,
   description: "For creators who want to draft and publish from their MCP client.",
-  features: [...proFeatures, "Create text drafts via MCP", "Queue confirmed text posts via MCP"],
+  features: [
+    ...proFeatures("MCP read, draft, and publishing access"),
+    "Create text drafts via MCP",
+    "Queue confirmed text posts via MCP",
+  ],
   cta: "Start Free Trial",
   highlighted: false,
   availableForPurchase: import.meta.env?.VITE_GROWTH_CHECKOUT_ENABLED === "true",
@@ -68,7 +72,7 @@ export const productPlans: ProductPlan[] = [
     monthly: 19,
     yearly: 190,
     description: "For creators publishing consistently across every platform.",
-    features: proFeatures,
+    features: proFeatures(),
     cta: "Start Free Trial",
     highlighted: true,
     availableForPurchase: true,
