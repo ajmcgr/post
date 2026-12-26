@@ -10,6 +10,9 @@ const corsHeaders = {
 const priceEnv: Record<string, string> = {
   "pro:monthly": "STRIPE_PRO_MONTHLY_PRICE_ID",
   "pro:yearly": "STRIPE_PRO_YEARLY_PRICE_ID",
+  "business:monthly": "STRIPE_BUSINESS_MONTHLY_PRICE_ID",
+  "business:yearly": "STRIPE_BUSINESS_YEARLY_PRICE_ID",
+  "growth:monthly": "STRIPE_GROWTH_MONTHLY_PRICE_ID",
 };
 
 const allowedOrigins = new Set([
@@ -44,7 +47,8 @@ serve(async (req) => {
     if (userError || !user?.email) throw new Error("Authentication required");
 
     const { plan, billing, source: requestedSource } = await req.json();
-    if (plan !== "pro") throw new Error("This plan is not available for new subscriptions");
+    if ((plan !== "pro" && plan !== "growth" && plan !== "business") || (billing !== "monthly" && billing !== "yearly") ||
+        (plan === "growth" && billing !== "monthly")) throw new Error("This plan or billing interval is unavailable");
     const envName = priceEnv[`${plan}:${billing}`];
     const priceId = envName ? Deno.env.get(envName) : null;
     if (!priceId) throw new Error("This plan is not configured for checkout");
@@ -53,6 +57,12 @@ serve(async (req) => {
       : "plans";
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
+    if (plan === "growth") {
+      const price = await stripe.prices.retrieve(priceId);
+      if (!price.active || price.currency !== "usd" || price.unit_amount !== 3900 ||
+          price.recurring?.interval !== "month" || price.recurring.interval_count !== 1 ||
+          price.recurring.usage_type !== "licensed") throw new Error("Growth checkout price is not configured correctly");
+    }
     const { data: existing } = await admin
       .from("subscriptions")
       .select("stripe_customer_id,stripe_subscription_id,status")
@@ -81,15 +91,32 @@ serve(async (req) => {
       status: "all",
       limit: 10,
     });
-    const existingSubscription = subscriptions.data.find((subscription) =>
+    const existingSubscription = subscriptions.data.find((subscription: Stripe.Subscription) =>
       ["active", "trialing", "past_due", "incomplete", "unpaid", "paused"].includes(subscription.status)
     );
 
     const origin = getSafeOrigin(req);
     if (existingSubscription || (existing?.stripe_subscription_id && existing.status !== "canceled")) {
+      const item = existingSubscription?.items.data[0];
+      const canUpgrade = plan === "growth" && existingSubscription && item &&
+        ["active", "trialing"].includes(existingSubscription.status) &&
+        existingSubscription.items.data.length === 1 && item.price.id !== priceId &&
+        [Deno.env.get("STRIPE_PRO_MONTHLY_PRICE_ID"), Deno.env.get("STRIPE_PRO_YEARLY_PRICE_ID")].includes(item.price.id);
       const portalSession = await stripe.billingPortal.sessions.create({
         customer: customerId,
         return_url: `${origin}/dashboard/account/plans`,
+        ...(canUpgrade && Deno.env.get("STRIPE_GROWTH_PORTAL_CONFIGURATION_ID")
+          ? { configuration: Deno.env.get("STRIPE_GROWTH_PORTAL_CONFIGURATION_ID") }
+          : {}),
+        ...(canUpgrade ? {
+          flow_data: {
+            type: "subscription_update_confirm" as const,
+            subscription_update_confirm: {
+              subscription: existingSubscription.id,
+              items: [{ id: item.id, price: priceId, quantity: item.quantity ?? 1 }],
+            },
+          },
+        } : {}),
       });
       return new Response(JSON.stringify({ url: portalSession.url, portal: true }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },

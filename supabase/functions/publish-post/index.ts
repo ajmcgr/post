@@ -67,7 +67,7 @@ async function assertMediaPublishingAccess(admin: SupabaseClient, userId: string
     .maybeSingle();
 
   if (error) throw new Error(`Unable to verify plan access: ${error.message}`);
-  if (!data || !['pro', 'business'].includes(data.plan) || !['active', 'trialing', 'past_due'].includes(data.status)) {
+  if (!data || !['pro', 'growth', 'business'].includes(data.plan) || !['active', 'trialing', 'past_due'].includes(data.status)) {
     throw new Error('Image and video publishing requires the Pro plan.');
   }
 }
@@ -98,7 +98,8 @@ Deno.serve(async (req) => {
 
     let userId = body.userId ?? '';
 
-    if (!isInternalRequest(req, body)) {
+    const internal = isInternalRequest(req, body);
+    if (!internal) {
       const token = authHeader.replace(/^Bearer\s+/i, '');
       const { data: { user }, error: userError } = await admin.auth.getUser(token);
       if (userError || !user) throw new Error('Unauthorized');
@@ -178,6 +179,15 @@ Deno.serve(async (req) => {
     const mediaForPublish = await Promise.all(media.map((item) => refreshMediaUrl(admin, item)));
     const image = mediaForPublish.find((m) => m.kind === 'image');
     const video = mediaForPublish.find((m) => m.kind === 'video');
+
+    if (draftId && !internal) {
+      const { data: claimed, error: claimError } = await admin.from('posts')
+        .update({ status: 'publishing' })
+        .eq('id', draftId).eq('user_id', userId).eq('status', 'draft')
+        .select('id').maybeSingle();
+      if (claimError) throw claimError;
+      if (!claimed) throw new Error('The draft is no longer available to publish.');
+    }
 
     const tasks = platforms.map(async (platform): Promise<PublishResult> => {
       try {

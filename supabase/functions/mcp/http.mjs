@@ -1,4 +1,4 @@
-import { handleMcpRequest, supportedVersions } from './protocol.mjs';
+import { handleMcpRequest, supportedVersions, ToolError } from './protocol.mjs';
 
 const tokenPattern = /^post_mcp_[A-Za-z0-9_-]{43}$/;
 const uuidPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -7,6 +7,7 @@ const origins = new Set(['https://trypost.ai', 'https://trypost.lovable.app']);
 class InvalidRequest extends Error {}
 class Unauthorized extends Error {}
 class ConnectionLimit extends Error {}
+class UpgradeRequired extends Error {}
 
 async function readJson(req, maxBytes) {
   if (!/^application\/json(?:\s*;|$)/i.test(req.headers.get('content-type') ?? '') ||
@@ -46,7 +47,10 @@ export function createPostMcpHandler({ url, anonKey, serviceKey, request = fetch
     const data = await response.json();
     if (response.ok) return data;
     if (data?.code === '28000') throw new Unauthorized();
-    if (name === 'post_mcp_manage' && data?.code === '22023') throw new ConnectionLimit();
+    if (name === 'post_mcp_manage_scoped' && data?.code === '22023') throw new ConnectionLimit();
+    if (name === 'post_mcp_manage_scoped' && data?.code === '42501') throw new UpgradeRequired();
+    if (name === 'post_mcp_write' && data?.code === '42501') throw new ToolError('Growth write access or an owned MCP draft is required.');
+    if (name === 'post_mcp_write' && data?.code === '22023') throw new ToolError('Draft validation failed. Check the exact text, draft status and connected destinations.');
     throw new Error('Post database request failed');
   }
 
@@ -97,21 +101,23 @@ export function createPostMcpHandler({ url, anonKey, serviceKey, request = fetch
         const session = await getSession(token);
         const body = await readJson(req, 2048);
         if (!body || typeof body !== 'object' || Array.isArray(body) ||
-            Object.keys(body).some((key) => !['action', 'name', 'id'].includes(key)) ||
+            Object.keys(body).some((key) => !['action', 'name', 'id', 'write'].includes(key)) ||
             !['list', 'create', 'revoke'].includes(body.action)) throw new InvalidRequest();
+        if ('write' in body && (body.action !== 'create' || typeof body.write !== 'boolean')) throw new InvalidRequest();
         const name = typeof body.name === 'string' ? body.name.trim() : '';
         if (body.action === 'create' && (!name || name.length > 80 || name.includes('\0'))) throw new InvalidRequest();
         if (body.action === 'revoke' && (typeof body.id !== 'string' || !uuidPattern.test(body.id))) throw new InvalidRequest();
         const credential = body.action === 'create' ? generateToken() : null;
-        const data = await rpc('post_mcp_manage', {
+        const data = await rpc('post_mcp_manage_scoped', {
           ...session,
           action: body.action,
           connection_name: credential ? name : null,
           secret_hash: credential ? await hashToken(credential) : null,
           connection_id: body.action === 'revoke' ? body.id : null,
+          grant_write: body.write === true,
         });
         if (credential) return json(200, { connection: data, token: credential });
-        if (body.action === 'list') return json(200, { connections: data });
+        if (body.action === 'list') return json(200, data);
         return data.revoked ? json(200, data) : json(404, { error: 'Connection not found' });
       }
 
@@ -123,7 +129,16 @@ export function createPostMcpHandler({ url, anonKey, serviceKey, request = fetch
       });
       await read('authenticate');
       const message = await readJson(req, 16_384);
+      const write = (operation, args = {}) => rpc('post_mcp_write', {
+        secret_hash: secretHash, operation, request_uuid: args.request_id ?? null,
+        draft_uuid: args.draft_id ?? null, post_content: args.content ?? null,
+        target_platforms: args.platforms ?? null, confirmed: args.confirmed === true,
+      });
+      const checksWrite = message?.method === 'tools/list' ||
+        (message?.method === 'tools/call' && ['create_draft', 'publish_draft'].includes(message.params?.name));
+      const canWrite = checksWrite && (await write('capabilities')).can_write === true;
       const response = await handleMcpRequest(message, {
+        canWrite, write,
         listPosts: (limit) => read('list_posts', limit),
         listSocialConnections: () => read('list_social_connections'),
       });
@@ -135,6 +150,7 @@ export function createPostMcpHandler({ url, anonKey, serviceKey, request = fetch
       }
       if (error instanceof InvalidRequest) return json(400, { error: 'Invalid request' });
       if (error instanceof ConnectionLimit) return json(409, { error: 'Revoke an existing connection before creating another' });
+      if (error instanceof UpgradeRequired) return json(403, { error: 'MCP write connections require an active Growth subscription' });
       return json(503, { error: 'Post MCP is temporarily unavailable' });
     }
   };

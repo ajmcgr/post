@@ -60,3 +60,30 @@ test('revalidates the credential for discovery and calls, without accepting owne
   valid = false;
   assert.equal((await send(handler, mcpToken, rpcRequest)).status, 401);
 });
+
+test('only forwards a Growth publish for a write-scoped token with confirmation', async () => {
+  let writeScope = false;
+  const operations = [];
+  const handler = createPostMcpHandler({ ...configuration, request: async (_target, options) => {
+    const args = JSON.parse(options.body);
+    operations.push(args.operation);
+    switch (args.operation) {
+      case 'authenticate': return Response.json({ connected: true });
+      case 'capabilities': return Response.json({ can_write: writeScope });
+      case 'publish_draft':
+        assert.equal(args.confirmed, true);
+        assert.equal(args.post_content, 'Approved text');
+        assert.deepEqual(args.target_platforms, ['linkedin']);
+        return Response.json({ status: 'queued' });
+      default: return Response.json({ error: 'unexpected operation' }, { status: 500 });
+    }
+  } });
+  const args = { draft_id: owner, content: 'Approved text', platforms: ['linkedin'], confirmed: true };
+  const call = { ...rpcRequest, method: 'tools/call', params: { name: 'publish_draft', arguments: args } };
+  assert.equal((await (await send(handler, mcpToken, call)).json()).error.code, -32602);
+  assert.ok(!operations.includes('publish_draft'));
+  writeScope = true;
+  const response = await (await send(handler, mcpToken, call)).json();
+  assert.equal(JSON.parse(response.result.content[0].text).status, 'queued');
+  assert.deepEqual(operations.slice(-3), ['authenticate', 'capabilities', 'publish_draft']);
+});

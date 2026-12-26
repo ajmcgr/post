@@ -4,7 +4,7 @@ import { Check, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { productPlans, purchasablePlans, type BillingInterval, type PlanId } from "@/data/plans";
+import { getPlan, productPlans, type BillingInterval, type PlanId } from "@/data/plans";
 import { useSubscription } from "@/hooks/useSubscription";
 import { supabase } from "@/lib/supabase";
 import { trackEvent } from "@/lib/analytics";
@@ -16,9 +16,7 @@ const Plans = () => {
   const [billing, setBilling] = useState<BillingInterval>(initialBilling);
   const [loadingPlan, setLoadingPlan] = useState<PlanId | null>(null);
   const { plan: currentPlan, status, currentPeriodEnd, cancelAtPeriodEnd, refresh } = useSubscription();
-  const visiblePlans = currentPlan === "business"
-    ? productPlans
-    : purchasablePlans;
+  const visiblePlans = productPlans.filter((plan) => plan.availableForPurchase || plan.id === currentPlan);
 
   useEffect(() => {
     if (searchParams.get("checkout") === "success") {
@@ -40,11 +38,11 @@ const Plans = () => {
     }
   }, [currentPlan, searchParams, source, status]);
 
-  const startCheckout = async (plan: PlanId) => {
+  const startCheckout = async (plan: PlanId, interval: BillingInterval) => {
     setLoadingPlan(plan);
-    trackEvent("checkout_started", { plan, billing, source });
+    trackEvent("checkout_started", { plan, billing: interval, source });
     const { data, error } = await supabase.functions.invoke("create-checkout-session", {
-      body: { plan, billing, source },
+      body: { plan, billing: interval, source },
     });
     setLoadingPlan(null);
     if (error || !data?.url) {
@@ -74,7 +72,7 @@ const Plans = () => {
           <p className="text-muted-foreground">
             {currentPlan === "free"
               ? "Start free, then upgrade when you need more accounts or volume."
-              : `${currentPlan === "pro" ? "Pro" : "Business"} plan · ${status}${cancelAtPeriodEnd ? " · cancels at period end" : ""}`}
+              : `${getPlan(currentPlan).name} plan · ${status}${cancelAtPeriodEnd ? " · cancels at period end" : ""}`}
           </p>
           {currentPeriodEnd && currentPlan !== "free" && (
             <p className="mt-1 text-xs text-muted-foreground">Current period ends {new Date(currentPeriodEnd).toLocaleDateString()}</p>
@@ -96,7 +94,8 @@ const Plans = () => {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {visiblePlans.map((plan) => {
           const isCurrent = plan.id === currentPlan;
-          const amount = billing === "monthly" ? plan.monthly : plan.yearly;
+          const interval = plan.yearly === null ? "monthly" : billing;
+          const amount = interval === "yearly" ? plan.yearly : plan.monthly;
           const isSelected = searchParams.get("plan") === plan.id;
           return (
             <Card key={plan.id} className={isCurrent || isSelected ? "border-primary" : ""}>
@@ -106,7 +105,7 @@ const Plans = () => {
                 <CardDescription>{plan.description}</CardDescription>
                 <div className="mt-4">
                   <span className="text-4xl font-bold">${amount}</span>
-                  {plan.id !== "free" && <span className="text-muted-foreground">/{billing === "monthly" ? "month" : "year"}</span>}
+                  {plan.id !== "free" && <span className="text-muted-foreground">/{interval === "monthly" ? "month" : "year"}</span>}
                 </div>
               </CardHeader>
               <CardContent>
@@ -125,7 +124,7 @@ const Plans = () => {
                 ) : plan.id === "free" ? (
                   <Button className="w-full" variant="outline" onClick={openPortal} disabled={currentPlan === "free" || loadingPlan !== null}>Manage downgrade</Button>
                 ) : (
-                  <Button className="w-full" onClick={() => startCheckout(plan.id)} disabled={loadingPlan !== null}>
+                  <Button className="w-full" onClick={() => startCheckout(plan.id, interval)} disabled={loadingPlan !== null}>
                     {loadingPlan === plan.id ? <Loader2 className="h-4 w-4 animate-spin" /> : `Upgrade to ${plan.name}`}
                   </Button>
                 )}

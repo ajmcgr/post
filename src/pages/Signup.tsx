@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import { useAuth } from "@/hooks/useAuth";
 import { Loader2 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { growthPlan } from "@/data/plans";
 
 const Signup = () => {
   const [fullName, setFullName] = useState("");
@@ -27,9 +28,9 @@ const Signup = () => {
     platform: query.get("platform") ?? undefined,
     format: query.get("format") ?? undefined,
   };
-  const isProTrial = selectedPlan === "pro";
-  const destination = selectedPlan === "pro"
-    ? `/dashboard/account/plans?plan=${selectedPlan}&billing=${billing === "yearly" ? "yearly" : "monthly"}`
+  const trialPlan = selectedPlan === "pro" ? "Pro" : selectedPlan === "growth" && growthPlan.availableForPurchase ? "Growth" : null;
+  const destination = trialPlan
+    ? `/dashboard/account/plans?plan=${selectedPlan}&billing=${trialPlan === "Pro" && billing === "yearly" ? "yearly" : "monthly"}`
     : "/dashboard";
 
   useEffect(() => {
@@ -64,11 +65,11 @@ const Signup = () => {
         <div className="w-full max-w-md">
           <Card className="p-8 rounded-3xl border-2">
             <h1 className="text-3xl font-bold mb-2 text-center">
-              {isProTrial ? "Start your Pro trial" : "Get started free"}
+              {trialPlan ? `Start your ${trialPlan} trial` : "Get started free"}
             </h1>
             <p className="text-muted-foreground text-center mb-8">
-              {isProTrial
-                ? "Create your account, then start your 14-day Pro trial securely."
+              {trialPlan
+                ? `Create your account, then start your 14-day ${trialPlan} trial securely.`
                 : "Create your account in seconds"}
             </p>
 
@@ -151,7 +152,7 @@ const Signup = () => {
                 />
               </div>
               <Button className="w-full rounded-xl" size="lg" type="submit" disabled={loading}>
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : isProTrial ? "Continue to Pro trial" : "Create Account"}
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : trialPlan ? `Continue to ${trialPlan} trial` : "Create Account"}
               </Button>
             </form>
 

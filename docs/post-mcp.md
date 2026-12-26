@@ -30,3 +30,30 @@ a dedicated proxy.
 Tests: `node --test supabase/functions/mcp/*.test.mjs`. Run
 `psql -X -v ON_ERROR_STOP=1 -f supabase/functions/mcp/database.test.sql`
 only against a disposable, empty local database/cluster.
+
+## Growth billing and write access
+
+Growth is USD $39/month with no annual interval. Create an active recurring
+monthly USD 3900-cent Stripe price and set `STRIPE_GROWTH_MONTHLY_PRICE_ID`
+in Supabase. Allow upgrades from Pro to Growth in the Stripe customer portal.
+If using a dedicated portal configuration, set
+`STRIPE_GROWTH_PORTAL_CONFIGURATION_ID`. Keep existing Pro prices enabled.
+The existing Stripe subscription events activate Growth using the configured
+price ID, not metadata.
+
+Apply `20261226075531_growth_billing_mcp_write.sql` and deploy
+`stripe-webhook`, `create-checkout-session`, `mcp`, `publish-post`, and
+`upload-media`. Verify new checkout and the Pro upgrade in Stripe test mode
+first. Set `VITE_GROWTH_CHECKOUT_ENABLED=true` for the frontend build only
+after the production price, portal, migration and functions are ready.
+
+Only active or trialing Growth subscribers can opt in to a new write token.
+Existing tokens stay read-only. Downgrades and past-due states remove write
+access without removing read access. Revoke a token if it is no longer trusted.
+
+`create_draft` accepts a stable request UUID and text for X, LinkedIn, Threads
+or Facebook. `publish_draft` requires the exact draft text and destinations and
+explicit confirmation. Clients must obtain user approval before calling it.
+Publication runs through the existing scheduler; `queued` does not mean
+published. Replaying either request does not create a duplicate draft or a
+second queue entry. Media uploads are not supported by MCP write tools.

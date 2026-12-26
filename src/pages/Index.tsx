@@ -415,7 +415,7 @@ const Index = () => {
 
         {/* Pricing Cards */}
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {purchasablePlans.map((plan) => {
+          {purchasablePlans.filter((plan) => plan.id !== "growth").map((plan) => {
             const isFree = plan.monthly === 0;
             const amount = billing === "monthly" ? plan.monthly : plan.yearly;
             return (

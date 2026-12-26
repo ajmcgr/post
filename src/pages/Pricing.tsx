@@ -5,8 +5,10 @@ import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { purchasablePlans, type BillingInterval } from "@/data/plans";
+import { productPlans, type BillingInterval } from "@/data/plans";
 import { trackEvent } from "@/lib/analytics";
+
+const pricingPlans = productPlans.filter((plan) => plan.availableForPurchase || plan.id === "growth");
 
 const Pricing = () => {
   const [billing, setBilling] = useState<BillingInterval>("monthly");
@@ -46,10 +48,11 @@ const Pricing = () => {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {purchasablePlans.map((plan) => {
+        <div className="grid max-w-6xl gap-8 mx-auto md:grid-cols-2 lg:grid-cols-3">
+          {pricingPlans.map((plan) => {
             const isFree = plan.monthly === 0;
-            const amount = billing === "monthly" ? plan.monthly : plan.yearly;
+            const isYearly = billing === "yearly" && plan.yearly !== null;
+            const amount = isYearly ? plan.yearly : plan.monthly;
             return (
               <Card
                 key={plan.name}
@@ -64,16 +67,21 @@ const Pricing = () => {
                     Most Popular
                   </div>
                 )}
+                {!plan.availableForPurchase && (
+                  <div className="mx-auto mb-4 w-fit rounded-full bg-muted px-3 py-1 text-sm font-medium text-muted-foreground">
+                    Coming soon
+                  </div>
+                )}
                 <h3 className="text-2xl font-bold mb-2">{plan.name}</h3>
                 <div className="mb-2">
                   <span className="text-5xl font-bold">${amount}</span>
                   {!isFree && (
                     <span className="text-muted-foreground">
-                      /{billing === "monthly" ? "month" : "year"}
+                      /{isYearly ? "year" : "month"}
                     </span>
                   )}
                 </div>
-                {!isFree && billing === "yearly" && (
+                {!isFree && isYearly && (
                   <p className="text-sm text-primary font-medium mb-2">
                     ~17% off vs monthly
                   </p>
@@ -89,18 +97,20 @@ const Pricing = () => {
                   ))}
                 </ul>
 
-                <Link
-                  to={plan.id === "free" ? "/signup" : `/signup?plan=${plan.id}&billing=${billing}`}
-                  onClick={() => trackEvent("pricing_cta_clicked", { plan: plan.id, billing, location: "pricing_page" })}
-                >
-                  <Button
-                    className="w-full"
-                    variant={plan.highlighted ? "default" : "outline"}
-                    size="lg"
+                {plan.availableForPurchase && (
+                  <Link
+                    to={plan.id === "free" ? "/signup" : `/signup?plan=${plan.id}&billing=${isYearly ? "yearly" : "monthly"}`}
+                    onClick={() => trackEvent("pricing_cta_clicked", { plan: plan.id, billing: isYearly ? "yearly" : "monthly", location: "pricing_page" })}
                   >
-                    {plan.cta}
-                  </Button>
-                </Link>
+                    <Button
+                      className="w-full"
+                      variant={plan.highlighted ? "default" : "outline"}
+                      size="lg"
+                    >
+                      {plan.cta}
+                    </Button>
+                  </Link>
+                )}
               </Card>
             );
           })}

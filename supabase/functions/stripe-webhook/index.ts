@@ -6,6 +6,7 @@ const planForPrice = (priceId: string) => {
   const entries = [
     ["STRIPE_PRO_MONTHLY_PRICE_ID", "pro"],
     ["STRIPE_PRO_YEARLY_PRICE_ID", "pro"],
+    ["STRIPE_GROWTH_MONTHLY_PRICE_ID", "growth"],
     ["STRIPE_BUSINESS_MONTHLY_PRICE_ID", "business"],
     ["STRIPE_BUSINESS_YEARLY_PRICE_ID", "business"],
   ];
@@ -54,7 +55,10 @@ serve(async (req) => {
 
       const subscription = event.data.object as Stripe.Subscription;
       const customerId = String(subscription.customer);
-      const priceId = subscription.items.data[0]?.price.id ?? "";
+      const item = subscription.items.data[0];
+      const priceId = item?.price.id ?? "";
+      const periodEnd = item?.current_period_end ??
+        (subscription as Stripe.Subscription & { current_period_end?: number }).current_period_end;
       let userId = subscription.metadata.user_id;
 
       if (!userId) {
@@ -85,8 +89,8 @@ serve(async (req) => {
         target_price_id: priceId,
         target_plan: plan,
         target_status: subscription.status,
-        target_current_period_end: subscription.current_period_end
-          ? new Date(subscription.current_period_end * 1000).toISOString()
+        target_current_period_end: periodEnd
+          ? new Date(periodEnd * 1000).toISOString()
           : null,
         target_cancel_at_period_end: subscription.cancel_at_period_end,
         target_event_created_at: eventCreatedAt,

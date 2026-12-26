@@ -1,11 +1,11 @@
-export type PlanId = "free" | "pro" | "business";
+export type PlanId = "free" | "pro" | "growth" | "business";
 export type BillingInterval = "monthly" | "yearly";
 
 export interface ProductPlan {
   id: PlanId;
   name: string;
   monthly: number;
-  yearly: number;
+  yearly: number | null;
   description: string;
   features: string[];
   cta: string;
@@ -14,6 +14,20 @@ export interface ProductPlan {
   socialAccountLimit: number | null;
   scheduledPostLimit: number | null;
 }
+
+export const growthPlan: ProductPlan = {
+  id: "growth",
+  name: "Growth",
+  monthly: 39,
+  yearly: null,
+  description: "For creators who want to draft and publish from their MCP client.",
+  features: ["Everything in Pro", "Create text drafts via MCP", "Publish text drafts via MCP"],
+  cta: "Start Free Trial",
+  highlighted: false,
+  availableForPurchase: import.meta.env?.VITE_GROWTH_CHECKOUT_ENABLED === "true",
+  socialAccountLimit: 7,
+  scheduledPostLimit: null,
+};
 
 export const productPlans: ProductPlan[] = [
   {
@@ -59,6 +73,7 @@ export const productPlans: ProductPlan[] = [
     socialAccountLimit: 7,
     scheduledPostLimit: null,
   },
+  growthPlan,
   {
     id: "business",
     name: "Business",

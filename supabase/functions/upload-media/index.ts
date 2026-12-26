@@ -37,7 +37,7 @@ async function assertMediaPublishingAccess(admin: ReturnType<typeof createAdminC
     .maybeSingle();
 
   if (error) throw new Error(`Unable to verify plan access: ${error.message}`);
-  if (!data || !['pro', 'business'].includes(data.plan) || !['active', 'trialing', 'past_due'].includes(data.status)) {
+  if (!data || !['pro', 'growth', 'business'].includes(data.plan) || !['active', 'trialing', 'past_due'].includes(data.status)) {
     throw new Error('Image and video publishing requires the Pro plan.');
   }
 }
