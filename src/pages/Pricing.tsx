@@ -5,10 +5,8 @@ import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { productPlans, type BillingInterval } from "@/data/plans";
+import { publicPricingPlans, type BillingInterval } from "@/data/plans";
 import { trackEvent } from "@/lib/analytics";
-
-const pricingPlans = productPlans.filter((plan) => plan.availableForPurchase || plan.id === "growth");
 
 const Pricing = () => {
   const [billing, setBilling] = useState<BillingInterval>("monthly");
@@ -49,7 +47,7 @@ const Pricing = () => {
 
         {/* Pricing Cards */}
         <div className="grid max-w-6xl gap-8 mx-auto md:grid-cols-2 lg:grid-cols-3">
-          {pricingPlans.map((plan) => {
+          {publicPricingPlans.map((plan) => {
             const isFree = plan.monthly === 0;
             const isYearly = billing === "yearly" && plan.yearly !== null;
             const amount = isYearly ? plan.yearly : plan.monthly;

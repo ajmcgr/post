@@ -15,13 +15,24 @@ export interface ProductPlan {
   scheduledPostLimit: number | null;
 }
 
+const proFeatures = [
+  "Connect all 7 supported platforms",
+  "Unlimited scheduled posts",
+  "Single and bulk image/video publishing",
+  "Calendar, queue and posting time slots",
+  "Draft, scheduled and published post views",
+  "Read-only MCP access",
+  "Failure email notifications",
+  "Priority support",
+];
+
 export const growthPlan: ProductPlan = {
   id: "growth",
   name: "Growth",
   monthly: 39,
   yearly: null,
   description: "For creators who want to draft and publish from their MCP client.",
-  features: ["Everything in Pro", "Create text drafts via MCP", "Publish text drafts via MCP"],
+  features: [...proFeatures, "Create text drafts via MCP", "Queue confirmed text posts via MCP"],
   cta: "Start Free Trial",
   highlighted: false,
   availableForPurchase: import.meta.env?.VITE_GROWTH_CHECKOUT_ENABLED === "true",
@@ -57,16 +68,7 @@ export const productPlans: ProductPlan[] = [
     monthly: 19,
     yearly: 190,
     description: "For creators publishing consistently across every platform.",
-    features: [
-      "Connect all 7 supported platforms",
-      "Unlimited scheduled posts",
-      "Single and bulk image/video publishing",
-      "Calendar, queue and posting time slots",
-      "Draft, scheduled and published post views",
-      "Read-only MCP access",
-      "Failure email notifications",
-      "Priority support",
-    ],
+    features: proFeatures,
     cta: "Start Free Trial",
     highlighted: true,
     availableForPurchase: true,
@@ -101,4 +103,4 @@ export const productPlans: ProductPlan[] = [
 export const getPlan = (planId: PlanId) =>
   productPlans.find((plan) => plan.id === planId) ?? productPlans[0];
 
-export const purchasablePlans = productPlans.filter((plan) => plan.availableForPurchase);
+export const publicPricingPlans = productPlans.filter((plan) => plan.availableForPurchase || plan.id === "growth");

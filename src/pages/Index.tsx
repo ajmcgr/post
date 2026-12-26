@@ -17,7 +17,7 @@ import instagramLogo from "@/assets/instagram.svg";
 import youtubeLogo from "@/assets/youtube.svg";
 import threadsLogo from "@/assets/threads.svg";
 import tiktokLogo from "@/assets/tiktok.svg";
-import { purchasablePlans, type BillingInterval } from "@/data/plans";
+import { publicPricingPlans, type BillingInterval } from "@/data/plans";
 import { trackEvent } from "@/lib/analytics";
 
 function GracefulImage({
@@ -414,16 +414,18 @@ const Index = () => {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {purchasablePlans.filter((plan) => plan.id !== "growth").map((plan) => {
+        <div className="grid gap-8 max-w-6xl mx-auto md:grid-cols-2 lg:grid-cols-3">
+          {publicPricingPlans.map((plan) => {
             const isFree = plan.monthly === 0;
-            const amount = billing === "monthly" ? plan.monthly : plan.yearly;
+            const isYearly = billing === "yearly" && plan.yearly !== null;
+            const planBilling = isYearly ? "yearly" : "monthly";
+            const amount = isYearly ? plan.yearly : plan.monthly;
             return (
               <Card
                 key={plan.name}
                 className={`p-8 rounded-3xl border-2 flex flex-col text-left ${
                   plan.highlighted
-                    ? "border-primary shadow-xl scale-105"
+                    ? "border-primary shadow-xl sm:scale-105"
                     : "border-border"
                 }`}
               >
@@ -432,16 +434,21 @@ const Index = () => {
                     Most Popular
                   </div>
                 )}
+                {!plan.availableForPurchase && (
+                  <div className="mx-auto mb-4 w-fit rounded-full bg-muted px-3 py-1 text-sm font-medium text-muted-foreground">
+                    Coming soon
+                  </div>
+                )}
                 <h3 className="text-2xl font-bold mb-2 text-black">{plan.name}</h3>
                 <div className="mb-2">
                   <span className="text-5xl font-bold">${amount}</span>
                   {!isFree && (
                     <span className="text-muted-foreground">
-                      /{billing === "monthly" ? "month" : "year"}
+                      /{isYearly ? "year" : "month"}
                     </span>
                   )}
                 </div>
-                {!isFree && billing === "yearly" && (
+                {!isFree && isYearly && (
                   <p className="text-sm text-primary font-medium mb-2">
                     ~17% off vs monthly
                   </p>
@@ -457,18 +464,20 @@ const Index = () => {
                   ))}
                 </ul>
 
-                <Link
-                  to={plan.id === "free" ? "/signup" : `/signup?plan=${plan.id}&billing=${billing}`}
-                  onClick={() => trackEvent("pricing_cta_clicked", { plan: plan.id, billing, location: "homepage" })}
-                >
-                  <Button
-                    className="w-full"
-                    variant={plan.highlighted ? "default" : "outline"}
-                    size="lg"
+                {plan.availableForPurchase && (
+                  <Link
+                    to={isFree ? "/signup" : `/signup?plan=${plan.id}&billing=${planBilling}`}
+                    onClick={() => trackEvent("pricing_cta_clicked", { plan: plan.id, billing: planBilling, location: "homepage" })}
                   >
-                    {plan.cta}
-                  </Button>
-                </Link>
+                    <Button
+                      className="w-full"
+                      variant={plan.highlighted ? "default" : "outline"}
+                      size="lg"
+                    >
+                      {plan.cta}
+                    </Button>
+                  </Link>
+                )}
               </Card>
             );
           })}
