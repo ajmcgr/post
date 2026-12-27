@@ -30,7 +30,7 @@ const Signup = () => {
   };
   const trialPlan = selectedPlan === "pro" ? "Pro" : selectedPlan === "growth" && growthPlan.availableForPurchase ? "Growth" : null;
   const destination = trialPlan
-    ? `/dashboard/account/plans?plan=${selectedPlan}&billing=${trialPlan === "Pro" && billing === "yearly" ? "yearly" : "monthly"}`
+    ? `/dashboard/account/plans?plan=${selectedPlan}&billing=${billing === "yearly" ? "yearly" : "monthly"}`
     : "/dashboard";
 
   useEffect(() => {

@@ -13,7 +13,13 @@ const priceEnv: Record<string, string> = {
   "business:monthly": "STRIPE_BUSINESS_MONTHLY_PRICE_ID",
   "business:yearly": "STRIPE_BUSINESS_YEARLY_PRICE_ID",
   "growth:monthly": "STRIPE_GROWTH_MONTHLY_PRICE_ID",
+  "growth:yearly": "STRIPE_GROWTH_YEARLY_PRICE_ID",
 };
+
+const growthPrices = {
+  monthly: { unitAmount: 3900, interval: "month" },
+  yearly: { unitAmount: 39000, interval: "year" },
+} as const;
 
 const allowedOrigins = new Set([
   "https://trypost.ai",
@@ -47,8 +53,7 @@ serve(async (req) => {
     if (userError || !user?.email) throw new Error("Authentication required");
 
     const { plan, billing, source: requestedSource } = await req.json();
-    if ((plan !== "pro" && plan !== "growth" && plan !== "business") || (billing !== "monthly" && billing !== "yearly") ||
-        (plan === "growth" && billing !== "monthly")) throw new Error("This plan or billing interval is unavailable");
+    if ((plan !== "pro" && plan !== "growth" && plan !== "business") || (billing !== "monthly" && billing !== "yearly")) throw new Error("This plan or billing interval is unavailable");
     const envName = priceEnv[`${plan}:${billing}`];
     const priceId = envName ? Deno.env.get(envName) : null;
     if (!priceId) throw new Error("This plan is not configured for checkout");
@@ -58,9 +63,10 @@ serve(async (req) => {
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
     if (plan === "growth") {
+      const expected = growthPrices[billing as keyof typeof growthPrices];
       const price = await stripe.prices.retrieve(priceId);
-      if (!price.active || price.currency !== "usd" || price.unit_amount !== 3900 ||
-          price.recurring?.interval !== "month" || price.recurring.interval_count !== 1 ||
+      if (!price.active || price.currency !== "usd" || price.unit_amount !== expected.unitAmount ||
+          price.recurring?.interval !== expected.interval || price.recurring.interval_count !== 1 ||
           price.recurring.usage_type !== "licensed") throw new Error("Growth checkout price is not configured correctly");
     }
     const { data: existing } = await admin

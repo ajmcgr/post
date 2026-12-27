@@ -7,6 +7,7 @@ const planForPrice = (priceId: string) => {
     ["STRIPE_PRO_MONTHLY_PRICE_ID", "pro"],
     ["STRIPE_PRO_YEARLY_PRICE_ID", "pro"],
     ["STRIPE_GROWTH_MONTHLY_PRICE_ID", "growth"],
+    ["STRIPE_GROWTH_YEARLY_PRICE_ID", "growth"],
     ["STRIPE_BUSINESS_MONTHLY_PRICE_ID", "business"],
     ["STRIPE_BUSINESS_YEARLY_PRICE_ID", "business"],
   ];

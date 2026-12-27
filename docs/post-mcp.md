@@ -33,19 +33,27 @@ only against a disposable, empty local database/cluster.
 
 ## Growth billing and write access
 
-Growth is USD $39/month with no annual interval. Create an active recurring
-monthly USD 3900-cent Stripe price and set `STRIPE_GROWTH_MONTHLY_PRICE_ID`
-in Supabase. Allow upgrades from Pro to Growth in the Stripe customer portal.
-If using a dedicated portal configuration, set
-`STRIPE_GROWTH_PORTAL_CONFIGURATION_ID`. Keep existing Pro prices enabled.
-The existing Stripe subscription events activate Growth using the configured
-price ID, not metadata.
+Growth is USD $39/month or $390/year (10 months for the price of 12, the same
+convention as Pro and Business). Both recurring prices live on the Stripe
+`Post Growth` product. Set `STRIPE_GROWTH_MONTHLY_PRICE_ID` and
+`STRIPE_GROWTH_YEARLY_PRICE_ID` in Supabase; the yearly live price is
+`price_1UrBTrLQNXjav9uR1BfnZoNq`. Allow upgrades from Pro to Growth in the
+Stripe customer portal. If using a dedicated portal configuration, list both
+Growth prices in it and set `STRIPE_GROWTH_PORTAL_CONFIGURATION_ID`. Keep
+existing Pro prices enabled. The existing Stripe subscription events activate
+Growth using the configured price ID, not metadata, so monthly and yearly
+subscribers get the same access.
 
 Apply `20261226075531_growth_billing_mcp_write.sql` and deploy
 `stripe-webhook`, `create-checkout-session`, `mcp`, `publish-post`, and
 `upload-media`. Verify new checkout and the Pro upgrade in Stripe test mode
 first. Set `VITE_GROWTH_CHECKOUT_ENABLED=true` for the frontend build only
 after the production price, portal, migration and functions are ready.
+
+When adding yearly billing to an existing setup, set the yearly price secret,
+then deploy `stripe-webhook`, then `create-checkout-session`, and only then
+publish the frontend. The webhook must recognise the price before anyone can
+buy it.
 
 Only active or trialing Growth subscribers can opt in to a new write token.
 Existing tokens stay read-only. Downgrades and past-due states remove write

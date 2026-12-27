@@ -30,7 +30,7 @@ export const growthPlan: ProductPlan = {
   id: "growth",
   name: "Growth",
   monthly: 39,
-  yearly: null,
+  yearly: 390,
   description: "For creators who want to draft and publish from their MCP client.",
   features: [
     ...proFeatures("MCP read, draft, and publishing access"),
