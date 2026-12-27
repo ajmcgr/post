@@ -14,7 +14,7 @@ const Header = ({ showSignup = false }: HeaderProps) => {
     <header className="bg-card">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-2">
         <a href="https://trypost.ai" className="flex items-center gap-2 shrink-0">
-          <img src={postLogo} alt="Post" className="h-6 sm:h-8" />
+          <img src={postLogo} alt="Post" className="h-[27.6px] sm:h-[36.8px]" />
         </a>
         <nav className="hidden sm:flex flex-1 justify-center items-center gap-4 md:gap-8">
           <Link to="/pricing" className="text-xs sm:text-sm font-medium text-foreground hover:opacity-80 transition-colors">
