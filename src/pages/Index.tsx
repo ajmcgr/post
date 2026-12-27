@@ -66,7 +66,7 @@ const Index = () => {
       <header className="bg-card">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-2">
           <a href="https://trypost.ai" className="flex items-center gap-2 shrink-0">
-            <img src={postLogo} alt="Post" className="h-[27.6px] sm:h-[36.8px]" />
+            <img src={postLogo} alt="Post" className="h-[27.6px] sm:h-[36.8px] lg:h-[34px]" />
           </a>
           <nav className="hidden sm:flex flex-1 justify-center items-center gap-6 md:gap-8">
             <Link to="/pricing" className="text-sm font-medium text-foreground hover:opacity-80 transition-colors">
