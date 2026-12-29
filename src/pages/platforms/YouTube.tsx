@@ -15,7 +15,7 @@ const YouTube = () => {
           <div className="w-16 h-16 rounded-2xl bg-google-red/10 flex items-center justify-center">
             <Youtube className="w-8 h-8 text-google-red" />
           </div>
-          <h1 className="font-reckless text-4xl md:text-5xl font-medium">YouTube Scheduling</h1>
+          <h1 className="font-sans text-4xl md:text-5xl font-semibold">YouTube Scheduling</h1>
         </div>
         
         <p className="text-xl text-muted-foreground mb-12">

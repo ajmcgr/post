@@ -31,7 +31,7 @@ const EmojiPicker = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header showSignup />
       <main className="max-w-3xl mx-auto px-6 py-16 w-full flex-1">
-        <h1 className="font-reckless text-4xl md:text-5xl font-medium mb-4">Emoji Picker</h1>
+        <h1 className="font-sans text-4xl md:text-5xl font-semibold mb-4">Emoji Picker</h1>
         <p className="text-muted-foreground mb-8">Click any emoji to copy it. Search across all categories.</p>
 
         <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search…" className="mb-8" />

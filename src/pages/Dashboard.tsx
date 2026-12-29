@@ -120,7 +120,7 @@ const Dashboard = () => {
       <div className="max-w-6xl mx-auto px-6 py-12">
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-3xl font-bold mb-2">Dashboard</h1>
+            <h1 className="text-3xl font-semibold mb-2">Dashboard</h1>
             <p className="text-muted-foreground">Manage your social media connections</p>
           </div>
           <div className="flex gap-3">

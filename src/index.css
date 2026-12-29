@@ -2,37 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: 'Reckless';
-  src: url('/fonts/Reckless-Regular.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: block;
-}
-
-@font-face {
-  font-family: 'Reckless';
-  src: url('/fonts/Reckless-Medium.otf') format('opentype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: block;
-}
-
-@font-face {
-  font-family: 'Reckless';
-  src: url('/fonts/Reckless-Bold.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: block;
-}
-
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
 All colors MUST be HSL.
 */
 
 @layer base {
   h1 {
-    font-family: 'Reckless', serif;
+    @apply font-sans font-semibold;
   }
   :root {
     --background: 0 0% 100%;
@@ -141,7 +117,7 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans font-normal text-foreground;
   }
 
   img,

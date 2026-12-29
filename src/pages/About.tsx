@@ -10,7 +10,7 @@ const About = () => {
       {/* Content */}
       <main className="max-w-3xl mx-auto px-6 py-16">
         <div className="prose prose-lg max-w-none space-y-6 text-foreground p-8 rounded-lg" style={{ border: '1px solid #e3e4e5' }}>
-          <h1 className="font-reckless text-4xl md:text-5xl font-medium mb-8 text-center">Our story</h1>
+          <h1 className="font-sans text-4xl md:text-5xl font-semibold mb-8 text-center">Our story</h1>
           
           <p className="text-lg leading-relaxed text-center">
             We started this to empower creators and brands around the world with the most advanced social media scheduling technology that just works.

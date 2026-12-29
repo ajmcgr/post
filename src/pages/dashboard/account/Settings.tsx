@@ -123,7 +123,7 @@ const Settings = () => {
 
   return (
     <div className="container mx-auto px-6 py-10 max-w-4xl">
-      <h1 className="text-4xl mb-8 font-serif">Settings</h1>
+      <h1 className="text-4xl mb-8 font-sans">Settings</h1>
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as any)}>
         <div className="mb-6">

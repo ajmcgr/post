@@ -4,7 +4,7 @@ const Growth = () => {
   return (
     <div className="container mx-auto px-6 py-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Growth Guide</h1>
+        <h1 className="text-3xl font-semibold mb-2">Growth Guide</h1>
         <p className="text-muted-foreground">Learn strategies to grow your social media presence</p>
       </div>
       

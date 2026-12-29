@@ -36,7 +36,7 @@ const PostIdeaGenerator = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header showSignup />
       <main className="max-w-3xl mx-auto px-6 py-16 w-full flex-1">
-        <h1 className="font-reckless text-4xl md:text-5xl font-medium mb-4">Post Idea Generator</h1>
+        <h1 className="font-sans text-4xl md:text-5xl font-semibold mb-4">Post Idea Generator</h1>
         <p className="text-muted-foreground mb-8">Stuck for content? Drop a topic and get 8 ready-to-write post ideas.</p>
 
         <div className="flex gap-2 mb-8">

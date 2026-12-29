@@ -141,7 +141,7 @@ const Teams = () => {
     <>
       <div className="container mx-auto px-6 py-8 max-w-5xl">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">Team Members</h1>
+          <h1 className="text-3xl font-semibold mb-2">Team Members</h1>
           <p className="text-muted-foreground">
             Invite and manage your workspace collaborators
           </p>

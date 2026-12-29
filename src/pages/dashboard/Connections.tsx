@@ -121,7 +121,7 @@ const Connections = () => {
   return (
     <div className="container mx-auto px-6 py-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Connections</h1>
+        <h1 className="text-3xl font-semibold mb-2">Connections</h1>
         <p className="text-muted-foreground">Manage your social media connections</p>
       </div>
 

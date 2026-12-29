@@ -8,12 +8,12 @@ const Terms = () => {
 
       {/* Content */}
       <main className="max-w-3xl mx-auto px-6 py-16">
-        <h1 className="font-reckless text-4xl md:text-5xl font-medium mb-8">Terms and Conditions</h1>
+        <h1 className="font-sans text-4xl md:text-5xl font-semibold mb-8">Terms and Conditions</h1>
         <p className="text-muted-foreground mb-12">Please read these terms and conditions carefully before using Our Service.</p>
         
         <div className="prose prose-lg max-w-none space-y-8">
           <section>
-            <h2 className="font-reckless text-2xl font-medium mb-4">Interpretation and Definitions</h2>
+            <h2 className="font-sans text-2xl font-semibold mb-4">Interpretation and Definitions</h2>
             
             <h3 className="text-xl font-semibold mb-3 mt-6">Interpretation</h3>
             <p className="leading-relaxed text-foreground">
@@ -36,7 +36,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="font-reckless text-2xl font-medium mb-4">Acknowledgment</h2>
+            <h2 className="font-sans text-2xl font-semibold mb-4">Acknowledgment</h2>
             <p className="leading-relaxed text-foreground">
               These are the Terms and Conditions governing the use of this Service and the agreement that operates between You and the Company. These Terms and Conditions set out the rights and obligations of all users regarding the use of the Service.
             </p>
@@ -46,35 +46,35 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="font-reckless text-2xl font-medium mb-4">User Accounts</h2>
+            <h2 className="font-sans text-2xl font-semibold mb-4">User Accounts</h2>
             <p className="leading-relaxed text-foreground">
               When You create an account with Us, You must provide Us information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of the Terms, which may result in immediate termination of Your account on Our Service.
             </p>
           </section>
 
           <section>
-            <h2 className="font-reckless text-2xl font-medium mb-4">Subscriptions</h2>
+            <h2 className="font-sans text-2xl font-semibold mb-4">Subscriptions</h2>
             <p className="leading-relaxed text-foreground">
               Some parts of the Service are billed on a subscription basis. You will be billed in advance on a recurring and periodic basis. Billing cycles are set on a monthly or annual basis, depending on the type of subscription plan you select.
             </p>
           </section>
 
           <section>
-            <h2 className="font-reckless text-2xl font-medium mb-4">Termination</h2>
+            <h2 className="font-sans text-2xl font-semibold mb-4">Termination</h2>
             <p className="leading-relaxed text-foreground">
               We may terminate or suspend Your Account immediately, without prior notice or liability, for any reason whatsoever, including without limitation if You breach these Terms and Conditions.
             </p>
           </section>
 
           <section>
-            <h2 className="font-reckless text-2xl font-medium mb-4">Limitation of Liability</h2>
+            <h2 className="font-sans text-2xl font-semibold mb-4">Limitation of Liability</h2>
             <p className="leading-relaxed text-foreground">
               To the maximum extent permitted by applicable law, in no event shall the Company or its suppliers be liable for any special, incidental, indirect, or consequential damages whatsoever.
             </p>
           </section>
 
           <section>
-            <h2 className="font-reckless text-2xl font-medium mb-4">Contact Us</h2>
+            <h2 className="font-sans text-2xl font-semibold mb-4">Contact Us</h2>
             <p className="leading-relaxed text-foreground">
               If you have any questions about these Terms and Conditions, You can contact us at{" "}
               <a href="mailto:support@trypost.ai" className="text-primary hover:underline">

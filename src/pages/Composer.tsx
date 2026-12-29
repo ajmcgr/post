@@ -288,7 +288,7 @@ const Composer = () => {
 
   return (
     <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8">
-      <h1 className="text-3xl font-bold mb-6">Create text post</h1>
+      <h1 className="text-3xl font-semibold mb-6">Create text post</h1>
 
       <div className="flex flex-col gap-6 xl:flex-row">
         <div className="min-w-0 flex-1 space-y-6">

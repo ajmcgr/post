@@ -78,7 +78,7 @@ const ConnectionManager = () => {
   return (
     <div className="container mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6">
       <div>
-        <h1 className="text-3xl font-bold">Post MCP connections</h1>
+        <h1 className="text-3xl font-semibold">Post MCP connections</h1>
         <p className="mt-2 text-muted-foreground">
           A connected client can read your posts, including drafts and captions, and see your connected social accounts.
           Tokens are read-only by default. On Growth, you can opt in to let a trusted client create and publish text drafts.

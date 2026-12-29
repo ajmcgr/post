@@ -90,7 +90,7 @@ const Calendar = () => {
     <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8">
       <div className="flex items-center justify-between gap-3 mb-6">
         <div className="flex items-center gap-2">
-          <h1 className="text-3xl font-bold">Calendar</h1>
+          <h1 className="text-3xl font-semibold">Calendar</h1>
           <HelpCircle className="w-5 h-5 text-muted-foreground" />
         </div>
       </div>

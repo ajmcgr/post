@@ -52,7 +52,7 @@ const SchedulerDirectory = () => {
               <CalendarClock className="h-6 w-6" />
             </div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Scheduling guides</p>
-            <h1 className="mx-auto mt-4 max-w-4xl font-reckless text-5xl font-medium tracking-[-0.04em] sm:text-6xl">Plan each format around what Post actually supports.</h1>
+            <h1 className="mx-auto mt-4 max-w-4xl font-sans text-5xl font-semibold tracking-[-0.04em] sm:text-6xl">Plan each format around what Post actually supports.</h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               Browse platform-specific workflows for text, image, and video publishing. Unsupported combinations are intentionally left out.
             </p>
@@ -75,7 +75,7 @@ const SchedulerDirectory = () => {
                 <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">{platform.publicationLabel}</p>
-                    <h2 id={`${platform.slug}-guides`} className="mt-1 font-reckless text-3xl font-medium">{platform.name} scheduling</h2>
+                    <h2 id={`${platform.slug}-guides`} className="mt-1 font-sans text-3xl font-semibold">{platform.name} scheduling</h2>
                   </div>
                   <span className="text-sm text-muted-foreground">{platform.formats.length} supported format{platform.formats.length === 1 ? "" : "s"}</span>
                 </div>

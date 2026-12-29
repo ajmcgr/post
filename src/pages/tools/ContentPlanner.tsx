@@ -14,7 +14,7 @@ const ContentPlanner = () => {
           <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
             <Calendar className="w-8 h-8 text-primary" />
           </div>
-          <h1 className="font-reckless text-4xl md:text-5xl font-medium">Content Planner</h1>
+          <h1 className="font-sans text-4xl md:text-5xl font-semibold">Content Planner</h1>
         </div>
         
         <p className="text-xl text-muted-foreground mb-12">

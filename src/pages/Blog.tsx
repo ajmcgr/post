@@ -31,7 +31,7 @@ const ArticleCard = ({ post, featured = false }: ArticleCardProps) => (
         <span aria-hidden="true">•</span>
         <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
       </div>
-      <h2 className={`font-reckless font-medium tracking-[-0.025em] ${featured ? "text-3xl leading-tight sm:text-4xl" : "text-2xl leading-[1.08]"}`}>
+      <h2 className={`font-sans font-semibold tracking-[-0.025em] ${featured ? "text-3xl leading-tight sm:text-4xl" : "text-2xl leading-[1.08]"}`}>
         {post.title}
       </h2>
       <p className={`mt-4 leading-relaxed ${featured ? "max-w-md text-white/70" : "text-sm text-muted-foreground"}`}>
@@ -94,7 +94,7 @@ const Blog = () => {
       <main className="flex-1">
         <section className="mx-auto max-w-6xl px-4 pb-12 pt-16 text-center sm:px-6 md:pb-16 md:pt-28">
           <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">The Post journal</p>
-          <h1 className="mx-auto max-w-3xl font-reckless text-5xl font-medium tracking-[-0.04em] sm:text-6xl md:text-7xl">Better systems for showing up.</h1>
+          <h1 className="mx-auto max-w-3xl font-sans text-5xl font-semibold tracking-[-0.04em] sm:text-6xl md:text-7xl">Better systems for showing up.</h1>
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Practical field notes for creators and teams who want to plan less frantically and publish more consistently.
           </p>
@@ -137,7 +137,7 @@ const Blog = () => {
               <div className="mb-8 flex items-end justify-between gap-4 border-b border-border pb-5">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Latest writing</p>
-                  <h2 className="mt-2 font-reckless text-3xl font-medium tracking-[-0.025em]">
+                  <h2 className="mt-2 font-sans text-3xl font-semibold tracking-[-0.025em]">
                     {isDefaultView ? "Fresh from Post" : `${filtered.length} article${filtered.length === 1 ? "" : "s"}`}
                   </h2>
                 </div>
@@ -164,7 +164,7 @@ const Blog = () => {
           <div className="flex flex-col justify-between gap-8 rounded-[2rem] bg-primary px-8 py-10 text-primary-foreground sm:p-12 md:flex-row md:items-end">
             <div className="max-w-xl">
               <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground/70"><CalendarDays className="h-4 w-4" /> Build a calmer content week</div>
-              <h2 className="font-reckless text-3xl font-medium tracking-[-0.025em] sm:text-4xl">Put the advice into a calendar.</h2>
+              <h2 className="font-sans text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">Put the advice into a calendar.</h2>
               <p className="mt-4 leading-relaxed text-primary-foreground/80">Plan your next month of content in one sitting, then let Post handle the publishing schedule.</p>
             </div>
             <Link to="/tools/content-planner" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-background px-5 py-3 text-sm font-semibold text-foreground transition hover:bg-background/90">

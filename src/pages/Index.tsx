@@ -101,7 +101,7 @@ const Index = () => {
 
       {/* Hero Section */}
       <section className="container mx-auto px-6 py-12 md:py-20 text-center">
-        <h1 className="font-reckless text-4xl sm:text-5xl md:text-7xl font-medium mb-4 md:mb-6 tracking-tight text-black">
+        <h1 className="font-sans text-4xl sm:text-5xl md:text-7xl font-semibold mb-4 md:mb-6 tracking-tight text-black">
           The simple publishing queue
           <br />
           <span>for founders and creators.</span>
@@ -349,7 +349,7 @@ const Index = () => {
       {/* How It Works */}
       <section className="container mx-auto px-6 py-20">
         <div className="text-center mb-16">
-          <h2 className="font-reckless text-4xl font-medium mb-4 text-black">How it works</h2>
+          <h2 className="font-sans text-4xl font-semibold mb-4 text-black">How it works</h2>
           <p className="text-lg text-muted-foreground">Three simple steps to social media success</p>
         </div>
         <div className="grid md:grid-cols-3 gap-8">
@@ -385,7 +385,7 @@ const Index = () => {
 
       {/* Pricing Section */}
       <section className="container mx-auto px-6 py-20 text-center">
-        <h2 className="font-reckless text-4xl font-medium mb-4 text-black">
+        <h2 className="font-sans text-4xl font-semibold mb-4 text-black">
           Simple, transparent pricing
         </h2>
         <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
@@ -490,7 +490,7 @@ const Index = () => {
       {/* FAQ Section */}
       <section className="container mx-auto px-6 py-20">
         <div className="text-center mb-12">
-          <h2 className="font-reckless text-4xl font-medium mb-4 text-black">Frequently Asked Questions</h2>
+          <h2 className="font-sans text-4xl font-semibold mb-4 text-black">Frequently Asked Questions</h2>
           <p className="text-lg text-muted-foreground">Everything you need to know about Post</p>
         </div>
         <div className="max-w-3xl mx-auto space-y-4">
@@ -519,7 +519,7 @@ const Index = () => {
 
       {/* CTA Section */}
       <section className="container mx-auto px-6 py-20 text-center">
-        <h2 className="font-reckless text-4xl font-medium mb-6 text-black">Ready to simplify your social media?</h2>
+        <h2 className="font-sans text-4xl font-semibold mb-6 text-black">Ready to simplify your social media?</h2>
         <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
           Join 500+ marketers who plan and publish with Post.
         </p>

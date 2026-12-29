@@ -73,7 +73,7 @@ const Home = () => {
 
   return (
     <div className="container mx-auto px-6 py-8">
-      <h1 className="text-3xl font-bold mb-8">Create a new post</h1>
+      <h1 className="text-3xl font-semibold mb-8">Create a new post</h1>
 
       {!loading && (!hasConnections || !hasPosts) && (
         <Card className="mb-8 border-primary/30 bg-primary/5">

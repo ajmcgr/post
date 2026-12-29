@@ -140,7 +140,7 @@ const BulkImageUpload = () => {
 
   return (
     <div className="container mx-auto px-6 py-8">
-      <h1 className="text-3xl font-bold mb-6 flex items-center gap-3">
+      <h1 className="text-3xl font-semibold mb-6 flex items-center gap-3">
         Bulk Image Scheduling <Badge variant="secondary">Beta</Badge>
       </h1>
 

@@ -24,7 +24,7 @@ const ResourceArticle = () => {
         <div className="text-xs font-medium text-primary mb-3 uppercase tracking-wide">
           {article.category} · {article.readTime}
         </div>
-        <h1 className="font-reckless text-4xl md:text-5xl font-medium mb-6">{article.title}</h1>
+        <h1 className="font-sans text-4xl md:text-5xl font-semibold mb-6">{article.title}</h1>
         <p className="text-xl text-muted-foreground mb-10">{article.excerpt}</p>
 
         <article className="prose prose-lg max-w-none">
@@ -32,7 +32,7 @@ const ResourceArticle = () => {
             const trimmed = line.trim();
             if (!trimmed) return null;
             if (trimmed.startsWith("## ")) {
-              return <h2 key={i} className="font-reckless text-2xl font-medium mt-10 mb-4">{trimmed.slice(3)}</h2>;
+              return <h2 key={i} className="font-sans text-2xl font-semibold mt-10 mb-4">{trimmed.slice(3)}</h2>;
             }
             if (trimmed.startsWith("- ")) {
               return <li key={i} className="ml-6 list-disc text-foreground/90 mb-1">{renderInline(trimmed.slice(2))}</li>;

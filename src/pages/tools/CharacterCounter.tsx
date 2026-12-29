@@ -26,7 +26,7 @@ const CharacterCounter = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header showSignup />
       <main className="max-w-3xl mx-auto px-6 py-16 w-full flex-1">
-        <h1 className="font-reckless text-4xl md:text-5xl font-medium mb-4">Character Counter</h1>
+        <h1 className="font-sans text-4xl md:text-5xl font-semibold mb-4">Character Counter</h1>
         <p className="text-muted-foreground mb-8">Stay inside every platform limit before you hit publish.</p>
 
         <Textarea

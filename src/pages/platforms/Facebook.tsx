@@ -15,7 +15,7 @@ const Facebook = () => {
           <div className="w-16 h-16 rounded-2xl bg-google-blue/10 flex items-center justify-center">
             <FacebookIcon className="w-8 h-8 text-google-blue" />
           </div>
-          <h1 className="font-reckless text-4xl md:text-5xl font-medium">Facebook Scheduling</h1>
+          <h1 className="font-sans text-4xl md:text-5xl font-semibold">Facebook Scheduling</h1>
         </div>
         
         <p className="text-xl text-muted-foreground mb-12">

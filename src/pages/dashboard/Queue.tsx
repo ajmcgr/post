@@ -103,7 +103,7 @@ const Queue = () => {
 
   return (
     <div className="container mx-auto px-6 py-8 max-w-5xl">
-      <h1 className="text-3xl font-bold mb-6">Settings</h1>
+      <h1 className="text-3xl font-semibold mb-6">Settings</h1>
 
       <Card className="p-6 mb-6">
         <h2 className="text-2xl font-semibold mb-1">Queue Schedule</h2>

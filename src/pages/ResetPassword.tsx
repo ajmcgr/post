@@ -70,7 +70,7 @@ const ResetPassword = () => {
       <div className="flex items-center justify-center p-6 pt-16">
         <div className="w-full max-w-md">
           <Card className="p-8 rounded-3xl border-2">
-            <h1 className="text-3xl font-bold mb-2 text-center">Set a new password</h1>
+            <h1 className="text-3xl font-semibold mb-2 text-center">Set a new password</h1>
             <p className="text-muted-foreground text-center mb-8">
               Choose a strong password for your account.
             </p>

@@ -20,7 +20,7 @@ const Tools = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header showSignup />
       <main className="max-w-5xl mx-auto px-6 py-16 w-full flex-1">
-        <h1 className="font-reckless text-4xl md:text-5xl font-medium mb-4">Free Tools</h1>
+        <h1 className="font-sans text-4xl md:text-5xl font-semibold mb-4">Free Tools</h1>
         <p className="text-xl text-muted-foreground mb-12 max-w-2xl">
           Free utilities to help you create, plan and grow on social media.
         </p>
@@ -36,7 +36,7 @@ const Tools = () => {
                 <Icon className="w-6 h-6 text-primary" />
               </div>
               <div>
-                <h2 className="font-reckless text-xl font-medium mb-1 group-hover:text-primary transition-colors">{title}</h2>
+                <h2 className="font-sans text-xl font-semibold mb-1 group-hover:text-primary transition-colors">{title}</h2>
                 <p className="text-muted-foreground text-sm mb-3">{desc}</p>
                 <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
                   Open tool <ArrowRight className="w-4 h-4" />

@@ -242,7 +242,7 @@ const PostList = ({ title, emptyLabel, statuses, layout = 'list' }: Props) => {
   return (
     <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8">
       <div className="flex items-center justify-between gap-3 mb-6">
-        <div className="flex items-center gap-2"><h1 className="text-3xl font-bold">{title}</h1><HelpCircle className="w-5 h-5 text-muted-foreground" /></div>
+        <div className="flex items-center gap-2"><h1 className="text-3xl font-semibold">{title}</h1><HelpCircle className="w-5 h-5 text-muted-foreground" /></div>
         <Button variant="ghost" size="icon" onClick={loadPosts}><RefreshCw className="h-4 w-4" /></Button>
       </div>
       <div className="flex flex-wrap items-center gap-3 mb-6">

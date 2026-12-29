@@ -64,7 +64,7 @@ const Signup = () => {
       <div className="flex items-center justify-center p-6 pt-16">
         <div className="w-full max-w-md">
           <Card className="p-8 rounded-3xl border-2">
-            <h1 className="text-3xl font-bold mb-2 text-center">
+            <h1 className="text-3xl font-semibold mb-2 text-center">
               {trialPlan ? `Start your ${trialPlan} trial` : "Get started free"}
             </h1>
             <p className="text-muted-foreground text-center mb-8">

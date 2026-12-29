@@ -72,7 +72,7 @@ export default function Reserve() {
           {/* subtle grid + dots */}
           <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.15)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.15)_1px,transparent_1px)] [background-size:80px_80px]" />
           <div className="relative max-w-3xl mx-auto px-6 text-center">
-            <h1 className="text-4xl sm:text-6xl font-bold text-white tracking-tight">
+            <h1 className="text-4xl sm:text-6xl font-semibold text-white tracking-tight">
               Reserve your handle
             </h1>
             <p className="mt-4 text-white/90 text-lg max-w-xl mx-auto">

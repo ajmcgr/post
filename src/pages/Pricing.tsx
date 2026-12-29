@@ -17,7 +17,7 @@ const Pricing = () => {
 
       {/* Pricing Hero */}
       <section className="container mx-auto px-4 py-14 text-center sm:px-6 sm:py-20">
-        <h1 className="text-4xl font-bold mb-6 tracking-tight sm:text-5xl">
+        <h1 className="text-4xl font-semibold mb-6 tracking-tight sm:text-5xl">
           Simple, transparent pricing
         </h1>
         <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">

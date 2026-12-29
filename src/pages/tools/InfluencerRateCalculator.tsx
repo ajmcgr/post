@@ -34,7 +34,7 @@ const InfluencerRateCalculator = () => {
           <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
             <DollarSign className="w-8 h-8 text-primary" />
           </div>
-          <h1 className="font-reckless text-4xl md:text-5xl font-medium">Influencer Rate Calculator</h1>
+          <h1 className="font-sans text-4xl md:text-5xl font-semibold">Influencer Rate Calculator</h1>
         </div>
         
         <p className="text-xl text-muted-foreground mb-12">
@@ -69,7 +69,7 @@ const InfluencerRateCalculator = () => {
           {rate !== null && (
             <div className="mt-6 p-6 bg-primary/10 rounded-2xl text-center">
               <p className="text-sm text-muted-foreground mb-2">Suggested Rate Per Post</p>
-              <p className="font-reckless text-4xl font-medium text-primary">${rate}</p>
+              <p className="font-sans text-4xl font-normal text-primary">${rate}</p>
             </div>
           )}
         </div>

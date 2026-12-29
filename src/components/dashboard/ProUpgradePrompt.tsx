@@ -32,7 +32,7 @@ const ProUpgradePrompt = ({ feature, description, source }: ProUpgradePromptProp
   return (
     <div className="container mx-auto px-6 py-8">
       <Card className="mx-auto max-w-xl p-8 text-center">
-        <h1 className="text-2xl font-bold">{feature} is available on Pro</h1>
+        <h1 className="text-2xl font-semibold">{feature} is available on Pro</h1>
         <p className="mt-3 text-muted-foreground">{description}</p>
         <p className="mt-4 text-sm font-medium">Start a 14-day Pro trial, then $19/month.</p>
         <Button asChild className="mt-6">

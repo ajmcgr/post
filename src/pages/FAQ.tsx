@@ -11,7 +11,7 @@ const FAQ = () => {
       <Header showSignup />
       <section className="container mx-auto px-6 py-20">
         <div className="text-center mb-12">
-          <h1 className="font-reckless text-4xl font-medium mb-4 text-black">
+          <h1 className="font-sans text-4xl font-semibold mb-4 text-black">
             Frequently Asked Questions
           </h1>
           <p className="text-lg text-muted-foreground">Everything you need to know about Post</p>

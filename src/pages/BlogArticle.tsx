@@ -25,7 +25,7 @@ const BlogArticle = () => {
         </Helmet>
         <Header showSignup />
         <main className="max-w-3xl mx-auto w-full flex-1 px-4 py-24 text-center sm:px-6">
-          <h1 className="font-reckless text-4xl font-medium mb-4">Article not found</h1>
+          <h1 className="font-sans text-4xl font-semibold mb-4">Article not found</h1>
           <p className="text-muted-foreground mb-8">
             That post doesn't exist or has moved.
           </p>
@@ -126,7 +126,7 @@ const BlogArticle = () => {
           {article.category} · {article.readTime} ·{" "}
           <time dateTime={article.publishedAt}>{formatBlogDate(article.publishedAt)}</time>
         </div>
-        <h1 className="font-reckless text-4xl font-medium mb-6 break-words md:text-5xl">{article.title}</h1>
+        <h1 className="font-sans text-4xl font-semibold mb-6 break-words md:text-5xl">{article.title}</h1>
         <p className="text-xl text-muted-foreground mb-4">{article.excerpt}</p>
         <p className="text-sm text-muted-foreground mb-10">
           By {article.author}
@@ -147,7 +147,7 @@ const BlogArticle = () => {
 
         {article.faqs.length > 0 && (
           <section className="mt-14">
-            <h2 className="font-reckless text-2xl font-medium mb-4">Frequently asked questions</h2>
+            <h2 className="font-sans text-2xl font-semibold mb-4">Frequently asked questions</h2>
             <div className="space-y-4">
               {article.faqs.map((f) => (
                 <div key={f.q} className="bg-card border-2 border-border rounded-2xl p-5">
@@ -203,7 +203,7 @@ const BlogArticle = () => {
         </nav>
 
         <section className="mt-14">
-          <h2 className="font-reckless text-2xl font-medium mb-4">Related posts</h2>
+          <h2 className="font-sans text-2xl font-semibold mb-4">Related posts</h2>
           <div className="grid sm:grid-cols-3 gap-4">
             {relatedPosts.map((p: BlogPost) => (
               <Link
@@ -274,7 +274,7 @@ function renderContent(content: string) {
   return parseBlocks(content).map((block, i) => {
     if (block.type === "h2") {
       return (
-        <h2 key={i} className="font-reckless text-2xl font-medium mt-10 mb-4">
+        <h2 key={i} className="font-sans text-2xl font-semibold mt-10 mb-4">
           {block.text}
         </h2>
       );

@@ -9,7 +9,7 @@ const Resources = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header showSignup />
       <main className="max-w-5xl mx-auto px-6 py-16 w-full flex-1">
-        <h1 className="font-reckless text-4xl md:text-5xl font-medium mb-4">Resources</h1>
+        <h1 className="font-sans text-4xl md:text-5xl font-semibold mb-4">Resources</h1>
         <p className="text-xl text-muted-foreground mb-12 max-w-2xl">
           Guides, frameworks and playbooks for posting and scheduling on social media.
         </p>
@@ -24,7 +24,7 @@ const Resources = () => {
               <div className="text-xs font-medium text-primary mb-2 uppercase tracking-wide">
                 {r.category} · {r.readTime}
               </div>
-              <h2 className="font-reckless text-2xl font-medium mb-2 group-hover:text-primary transition-colors">
+              <h2 className="font-sans text-2xl font-semibold mb-2 group-hover:text-primary transition-colors">
                 {r.title}
               </h2>
               <p className="text-muted-foreground mb-4">{r.excerpt}</p>

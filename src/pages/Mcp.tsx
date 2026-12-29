@@ -9,7 +9,7 @@ export default function Mcp() {
     <div className="flex min-h-screen flex-col">
       <Header showSignup />
       <main className="mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-12 sm:px-6">
-        <h1 className="text-4xl font-bold">Post MCP</h1>
+        <h1 className="text-4xl font-semibold">Post MCP</h1>
         <p className="text-muted-foreground">Connect an MCP client to read your Post drafts, scheduled and published posts, and connected social account details. Growth adds optional access to create text drafts and publish them to connected accounts. Provider credentials are never shared.</p>
         <ol className="list-decimal space-y-3 pl-6">
           <li>Sign in to Post and create a token under MCP connections. Choose read-only access unless you want to allow a trusted client to write.</li>

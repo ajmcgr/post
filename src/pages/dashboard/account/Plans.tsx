@@ -68,7 +68,7 @@ const Plans = () => {
     <div className="container mx-auto px-6 py-8">
       <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold mb-2">Plans & Pricing</h1>
+          <h1 className="text-3xl font-semibold mb-2">Plans & Pricing</h1>
           <p className="text-muted-foreground">
             {currentPlan === "free"
               ? "Start free, then upgrade when you need more accounts or volume."

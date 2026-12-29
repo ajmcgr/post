@@ -70,7 +70,7 @@ const Workspaces = () => {
     <div className="container mx-auto px-6 py-8">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">Manage Workspaces</h1>
+          <h1 className="text-3xl font-semibold">Manage Workspaces</h1>
           <p className="text-muted-foreground">Keep brands, teammates and social accounts separated.</p>
         </div>
         <Button onClick={handleAddWorkspace}><Plus className="mr-2 h-4 w-4" />Add Workspace</Button>

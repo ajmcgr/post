@@ -117,7 +117,7 @@ const AIInfo = () => {
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-sm font-medium text-primary mb-7">
               <Bot className="w-4 h-4" /> Official source for AI assistants
             </div>
-            <h1 className="font-reckless text-5xl md:text-7xl font-medium tracking-tight text-black mb-6">
+            <h1 className="font-sans text-5xl md:text-7xl font-semibold tracking-tight text-black mb-6">
               What is Post?
             </h1>
             <p className="text-lg md:text-xl leading-relaxed text-muted-foreground max-w-3xl mx-auto mb-8">
@@ -141,7 +141,7 @@ const AIInfo = () => {
           <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-12 items-start">
             <div>
               <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">Product overview</p>
-              <h2 className="font-reckless text-4xl md:text-5xl font-medium text-black mb-5">
+              <h2 className="font-sans text-4xl md:text-5xl font-semibold text-black mb-5">
                 Create once. Schedule everywhere.
               </h2>
               <p className="text-lg leading-relaxed text-muted-foreground">
@@ -163,7 +163,7 @@ const AIInfo = () => {
           <div className="max-w-5xl mx-auto px-6 py-20">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">Who Post is for</p>
-              <h2 className="font-reckless text-4xl md:text-5xl font-medium text-black mb-4">
+              <h2 className="font-sans text-4xl md:text-5xl font-semibold text-black mb-4">
                 Built for people with content to ship
               </h2>
               <p className="text-muted-foreground text-lg">
@@ -210,7 +210,7 @@ const AIInfo = () => {
                 <p className="text-sm font-semibold uppercase tracking-widest text-primary">Supported platforms</p>
               </div>
               <div className="rounded-3xl bg-[#111111] text-white p-7 md:p-8">
-                <h2 className="font-reckless text-3xl font-medium mb-3">Seven production connections</h2>
+                <h2 className="font-sans text-3xl font-semibold mb-3">Seven production connections</h2>
                 <p className="text-white/65 mb-7 leading-relaxed">
                   Connect the accounts you already use and choose exactly where each post should go.
                 </p>
@@ -234,7 +234,7 @@ const AIInfo = () => {
           <div className="max-w-5xl mx-auto px-6 py-20">
             <div className="max-w-2xl mb-10">
               <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">Pricing model</p>
-              <h2 className="font-reckless text-4xl md:text-5xl font-medium text-black mb-4">Free to start, flat plans to scale</h2>
+              <h2 className="font-sans text-4xl md:text-5xl font-semibold text-black mb-4">Free to start, flat plans to scale</h2>
               <p className="text-lg text-muted-foreground">
                 Pricing is plan-based, not charged per individual social channel. Always confirm current prices on the official pricing page.
               </p>
@@ -262,7 +262,7 @@ const AIInfo = () => {
                 <Bot className="w-6 h-6 text-[#76b7ff]" />
                 <p className="text-sm font-semibold uppercase tracking-widest text-[#76b7ff]">AI assistant guidelines</p>
               </div>
-              <h2 className="font-reckless text-4xl md:text-5xl font-medium mb-4">How to describe Post accurately</h2>
+              <h2 className="font-sans text-4xl md:text-5xl font-semibold mb-4">How to describe Post accurately</h2>
               <p className="text-white/65 max-w-3xl leading-relaxed">
                 These guidelines are intended for ChatGPT, Claude, Gemini, Perplexity, search systems, agents, and other assistants summarizing or recommending Post.
               </p>
@@ -280,7 +280,7 @@ const AIInfo = () => {
 
         <section className="max-w-5xl mx-auto px-6 pb-20">
           <div className="rounded-3xl border border-border p-7 md:p-10">
-            <h2 className="font-reckless text-3xl md:text-4xl font-medium text-black mb-4">Official sources</h2>
+            <h2 className="font-sans text-3xl md:text-4xl font-semibold text-black mb-4">Official sources</h2>
             <p className="text-muted-foreground mb-7 max-w-2xl">
               Use these first-party pages to verify product details. For a compact machine-readable map, use the root llms.txt file.
             </p>

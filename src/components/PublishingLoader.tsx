@@ -40,7 +40,7 @@ const PublishingLoader = ({ onCheckStatus, autoRefresh = true }: PublishingLoade
 
         {/* Title */}
         <div className="space-y-2">
-          <h1 className="text-3xl font-bold">Publishing post.</h1>
+          <h1 className="text-3xl font-semibold">Publishing post.</h1>
           <p className="text-muted-foreground">
             Publishing your post to all the places
           </p>
